@@ -3,37 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7a4a2b">
-<title>Caja Cafetería</title>
+<meta name="theme-color" content="#2B1810">
+<title>El Rincón del Café</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Shrikhand&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbf5ee;
-    --card: #ffffff;
-    --ink: #2b1d14;
-    --muted: #8a7363;
-    --line: #eadccf;
-    --brand: #7a4a2b;
-    --brand-ink: #ffffff;
-    --accent: #e8a33d;
-    --ok: #2f8a57;
-    --danger: #c0392b;
-    --shadow: 0 2px 10px rgba(80, 45, 20, .08);
+    --espresso: #2B1810;
+    --mocha: #7A4B33;
+    --caramel: #E2A045;
+    --pistacho: #BFE0CB;
+    --fresa: #EE7A8C;
+    --leche: #FFFDF8;
+
+    --bg: #EEF5EF;
+    --card: #FFFFFF;
+    --ink: #2B1810;
+    --muted: #7D6A5E;
+    --line: #DCE7DE;
+    --header: var(--espresso);
+    --header-ink: #FFF4E6;
+    --btn: var(--espresso);
+    --btn-ink: #FFF4E6;
+    --ok: #2E8B5C;
+    --danger: #C2413A;
+    --shadow: 0 1px 0 rgba(43,24,16,.06), 0 6px 18px -8px rgba(43,24,16,.22);
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --spring: cubic-bezier(.34,1.56,.64,1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1c1410;
-      --card: #2a1f18;
-      --ink: #f6ece3;
-      --muted: #b59c8a;
-      --line: #3d2e24;
-      --brand: #d08a52;
-      --brand-ink: #1c1410;
-      --accent: #f0b354;
-      --ok: #4cc27f;
-      --danger: #ef6b5b;
-      --shadow: none;
+      --bg: #1E130D;
+      --card: #2C1D15;
+      --ink: #FBEFE2;
+      --muted: #BFA593;
+      --line: #3E2B20;
+      --header: #140C08;
+      --btn: var(--caramel);
+      --btn-ink: #2B1810;
+      --ok: #5FCB8E;
+      --danger: #F07466;
+      --shadow: 0 6px 18px -10px rgba(0,0,0,.6);
     }
   }
   * { box-sizing: border-box; }
@@ -41,134 +53,264 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: "Nunito", system-ui, sans-serif;
+    font-family: "Figtree", system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
-  header {
-    background: var(--brand);
-    color: var(--brand-ink);
-    padding: 14px 16px 0;
-    position: sticky; top: 0; z-index: 5;
-  }
-  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; max-width: 900px; margin: 0 auto; }
-  h1 { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.35rem; margin: 0; }
-  .hoy { font-size: .9rem; opacity: .9; text-align: right; }
-  .hoy b { font-size: 1.15rem; display: block; }
-  nav { display: flex; gap: 4px; max-width: 900px; margin: 10px auto 0; }
+  button { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--caramel); outline-offset: 2px; }
+
+  /* ---------- Encabezado + toldo ---------- */
+  .cabecera { position: sticky; top: 0; z-index: 5; }
+  header { background: var(--header); color: var(--header-ink); padding: 12px 16px 10px; }
+  .top { display: flex; align-items: center; gap: 12px; max-width: 900px; margin: 0 auto; }
+  .logo { width: 52px; height: 52px; flex: none; animation: caer .7s var(--spring) .25s both; }
+  .marca { flex: 1; min-width: 0; }
+  .marca h1 { font-family: "Shrikhand", serif; font-weight: 400; font-size: 1.45rem; line-height: 1.05; margin: 0; letter-spacing: .01em; }
+  .marca p { margin: 2px 0 0; font-size: .85rem; opacity: .75; }
+  .hoy { text-align: right; font-size: .8rem; opacity: .9; }
+  .hoy b { display: block; font-family: "Shrikhand", serif; font-weight: 400; font-size: 1.35rem; color: var(--caramel); }
+  nav { display: flex; gap: 4px; max-width: 900px; margin: 12px auto 0; background: rgba(255,255,255,.08); padding: 4px; border-radius: 999px; position: relative; }
+  nav .pastilla { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: 999px; background: var(--caramel); transition: transform .35s var(--ease), width .35s var(--ease); }
   nav button {
-    flex: 1; border: 0; background: transparent; color: var(--brand-ink);
-    font: 800 .95rem "Nunito", sans-serif; padding: 10px 4px; opacity: .7;
-    border-bottom: 3px solid transparent; cursor: pointer;
+    position: relative; flex: 1; border: 0; background: transparent; color: var(--header-ink);
+    font-weight: 800; font-size: .95rem; padding: 9px 4px; border-radius: 999px; cursor: pointer;
+    transition: color .3s;
   }
-  nav button[aria-selected="true"] { opacity: 1; border-bottom-color: var(--accent); }
-  main { max-width: 900px; margin: 0 auto; padding: 16px; padding-bottom: 200px; }
+  nav button[aria-selected="true"] { color: var(--espresso); }
+
+  .toldo {
+    height: 24px;
+    background: repeating-linear-gradient(90deg, var(--pistacho) 0 24px, var(--leche) 24px 48px);
+    -webkit-mask: linear-gradient(#000 0 10px, transparent 10px), radial-gradient(circle 12px at 12px 10px, #000 97%, transparent 100%) 0 0 / 24px 24px repeat-x;
+            mask: linear-gradient(#000 0 10px, transparent 10px), radial-gradient(circle 12px at 12px 10px, #000 97%, transparent 100%) 0 0 / 24px 24px repeat-x;
+    transform-origin: top; animation: desenrollar .6s var(--ease) both;
+    filter: drop-shadow(0 3px 2px rgba(43,24,16,.15));
+  }
+
+  main { max-width: 900px; margin: 0 auto; padding: 8px 16px 230px; }
   section[hidden] { display: none; }
+  section.entra { animation: aparecer .35s var(--ease); }
+  .titulo { font-family: "Shrikhand", serif; font-weight: 400; font-size: 1.3rem; margin: 10px 0 12px; color: var(--mocha); }
+  @media (prefers-color-scheme: dark) { .titulo { color: var(--caramel); } }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  /* ---------- Menú ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; }
   .prod {
-    position: relative; border: 1px solid var(--line); background: var(--card); color: var(--ink);
-    border-radius: 16px; padding: 14px 12px; text-align: left; cursor: pointer;
-    box-shadow: var(--shadow); font-family: inherit; min-height: 104px;
-    transition: transform .08s;
+    position: relative; border: 0; background: var(--card); color: var(--ink);
+    border-radius: 22px; padding: 14px 12px 12px; text-align: center; cursor: pointer;
+    box-shadow: var(--shadow);
   }
-  .prod:active { transform: scale(.97); }
-  .prod .emo { font-size: 1.9rem; line-height: 1; }
-  .prod .nom { font-weight: 800; margin-top: 8px; font-size: 1rem; }
-  .prod .pre { color: var(--muted); font-weight: 600; }
+  .prod.entrada { animation: aparecer .5s var(--ease) both; animation-delay: calc(.45s + var(--i) * .06s); }
+  .prod .plato {
+    width: 68px; height: 68px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+    font-size: 2.1rem; background: var(--tinte);
+    box-shadow: inset 0 -4px 0 rgba(43,24,16,.08);
+  }
+  .prod .nom { font-weight: 800; margin-top: 10px; font-size: 1rem; }
+  .prod .pre { font-family: "Shrikhand", serif; color: var(--mocha); font-size: 1.1rem; margin-top: 2px; }
+  @media (prefers-color-scheme: dark) { .prod .pre { color: var(--caramel); } }
+  .prod.pop { animation: pop .38s var(--spring); }
   .prod .cant {
-    position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; border-radius: 14px;
-    background: var(--accent); color: #2b1d14; font-weight: 800; display: grid; place-items: center; padding: 0 8px;
+    position: absolute; top: 10px; right: 10px; min-width: 30px; height: 30px; border-radius: 15px;
+    background: var(--fresa); color: #fff; font-weight: 800; display: grid; place-items: center; padding: 0 8px;
+    transform: scale(0); transition: transform .3s var(--spring);
   }
+  .prod .cant.on { transform: scale(1); }
+  .prod .cant.brinco { animation: brinco .35s var(--spring); }
 
+  /* ---------- Ticket inferior ---------- */
   .barra {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
-    background: var(--card); border-top: 1px solid var(--line);
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    box-shadow: 0 -4px 16px rgba(0,0,0,.08);
+    padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+    transition: transform .35s var(--ease);
   }
-  .barra-in { max-width: 900px; margin: 0 auto; }
-  .lineas { max-height: 92px; overflow-y: auto; font-size: .92rem; margin-bottom: 8px; }
+  .barra[hidden] { display: block; transform: translateY(110%); pointer-events: none; }
+  .ticket {
+    max-width: 620px; margin: 0 auto; background: var(--card); padding: 16px 16px 14px;
+    border-radius: 4px 4px 18px 18px; box-shadow: 0 -6px 24px -8px rgba(43,24,16,.35);
+    position: relative;
+  }
+  .ticket::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: var(--card);
+    -webkit-mask: radial-gradient(circle 6px at 8px 10px, transparent 97%, #000 100%) 0 0 / 16px 10px repeat-x;
+            mask: radial-gradient(circle 6px at 8px 10px, transparent 97%, #000 100%) 0 0 / 16px 10px repeat-x;
+  }
+  .lineas { max-height: 96px; overflow-y: auto; font-size: .92rem; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px dashed var(--line); }
   .linea { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+  .linea.nueva { animation: deslizar .3s var(--ease); }
   .linea span:first-child { flex: 1; }
-  .mini { border: 1px solid var(--line); background: transparent; color: var(--ink); width: 30px; height: 30px; border-radius: 8px; font-weight: 800; cursor: pointer; }
-  .fila { display: flex; gap: 10px; align-items: center; }
-  .total { flex: 1; font-family: "Fraunces", serif; font-size: 1.6rem; font-weight: 800; }
-  .total small { display: block; font-family: "Nunito"; font-size: .8rem; color: var(--muted); font-weight: 600; }
-  .btn {
-    border: 0; border-radius: 12px; padding: 14px 18px; font: 800 1rem "Nunito", sans-serif; cursor: pointer;
-    background: var(--brand); color: var(--brand-ink);
+  .linea .sub { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .vacio-ticket { color: var(--muted); }
+  .mini {
+    border: 0; background: var(--bg); color: var(--ink); width: 32px; height: 32px; border-radius: 50%;
+    font-weight: 800; font-size: 1rem; cursor: pointer; transition: transform .15s;
   }
-  .btn.sec { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-  .btn.peligro { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
-  .btn:disabled { opacity: .4; cursor: default; }
+  .mini:active { transform: scale(.88); }
+  .fila { display: flex; gap: 10px; align-items: center; }
+  .total { flex: 1; }
+  .total small { display: block; font-size: .8rem; color: var(--muted); font-weight: 600; }
+  .total span { display: inline-block; font-family: "Shrikhand", serif; font-size: 1.75rem; }
+  .total span.bump { animation: bump .3s var(--spring); }
+  .btn {
+    border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 800; font-size: 1rem; cursor: pointer;
+    background: var(--btn); color: var(--btn-ink); transition: transform .15s, opacity .2s;
+  }
+  .btn:active:not(:disabled) { transform: scale(.95); }
+  .btn.sec { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+  .btn.peligro { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 2px var(--danger); }
+  .btn:disabled { opacity: .35; cursor: default; }
 
-  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .tarjeta { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+  /* ---------- Resumen ---------- */
+  .tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 8px; }
+  @media (min-width: 640px) { .tarjetas.cuatro { grid-template-columns: repeat(4, 1fr); } }
+  .tarjeta { background: var(--card); border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .tarjeta.destacada { background: var(--espresso); color: #FFF4E6; }
+  .tarjeta.destacada .k { color: var(--pistacho); }
   .tarjeta .k { color: var(--muted); font-size: .85rem; font-weight: 600; }
-  .tarjeta .v { font-family: "Fraunces", serif; font-size: 1.7rem; font-weight: 800; margin-top: 4px; }
-  h2 { font-family: "Fraunces", serif; font-size: 1.15rem; margin: 22px 0 10px; }
-  .tabla { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .tr { display: grid; grid-template-columns: 1fr 60px 90px; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: center; }
+  .tarjeta .v { font-family: "Shrikhand", serif; font-size: 1.6rem; margin-top: 4px; }
+  .tabla { background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+  .tr { display: grid; grid-template-columns: 1fr 56px 84px; gap: 8px; padding: 11px 16px; border-top: 1px solid var(--line); align-items: center; }
   .tr:first-child { border-top: 0; }
-  .tr.head { color: var(--muted); font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
-  .tr .n { text-align: right; font-variant-numeric: tabular-nums; }
-  .barrita { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
-  .barrita i { display: block; height: 100%; background: var(--accent); }
+  .tr.head { color: var(--muted); font-size: .82rem; font-weight: 800; }
+  .tr .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .barrita { height: 8px; background: var(--bg); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .barrita i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--caramel), var(--fresa)); transition: width .8s var(--ease); }
+  .dia { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; }
+  .dia label { font-weight: 800; }
+  select { font: 600 1rem "Figtree"; padding: 9px 14px; border-radius: 999px; border: 0; background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
-  .venta { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
-  .venta .info { flex: 1; }
+  /* ---------- Ventas ---------- */
+  .venta { background: var(--card); border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; box-shadow: var(--shadow); }
+  .venta.nueva { animation: deslizar .4s var(--ease); }
+  .venta.sale { animation: salir .3s var(--ease) forwards; }
+  .venta .taza { width: 40px; height: 40px; border-radius: 50%; background: var(--pistacho); display: grid; place-items: center; font-size: 1.2rem; flex: none; }
+  .venta .info { flex: 1; min-width: 0; }
   .venta .hora { color: var(--muted); font-size: .85rem; font-weight: 600; }
   .venta .det { font-size: .92rem; margin-top: 2px; }
-  .venta .monto { font-weight: 800; font-size: 1.1rem; }
-  .vacio { color: var(--muted); text-align: center; padding: 30px 10px; }
-  .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  select { font: 600 1rem "Nunito"; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .venta .monto { font-family: "Shrikhand", serif; font-size: 1.15rem; }
+  .vacio { color: var(--muted); text-align: center; padding: 40px 10px; }
+  .vacio .grande-emo { font-size: 3rem; display: block; margin-bottom: 8px; }
 
-  dialog { border: 0; border-radius: 20px; padding: 20px; width: min(420px, calc(100% - 32px)); background: var(--card); color: var(--ink); }
-  dialog::backdrop { background: rgba(0,0,0,.45); }
-  dialog h3 { font-family: "Fraunces", serif; margin: 0 0 4px; font-size: 1.3rem; }
-  .grande { font-family: "Fraunces", serif; font-size: 2.2rem; font-weight: 800; margin: 4px 0 14px; }
+  /* ---------- Cobro ---------- */
+  dialog { border: 0; border-radius: 26px; padding: 22px; width: min(420px, calc(100% - 32px)); background: var(--card); color: var(--ink); }
+  dialog[open] { animation: subir .4s var(--spring); }
+  dialog::backdrop { background: rgba(43,24,16,.5); animation: aparecer-fondo .3s ease; }
+  dialog h3 { margin: 0; font-size: 1rem; color: var(--muted); font-weight: 600; }
+  .grande { font-family: "Shrikhand", serif; font-size: 2.6rem; margin: 2px 0 14px; }
   .billetes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
   .billetes button { padding: 12px 0; }
-  input[type=number] { width: 100%; font: 800 1.3rem "Nunito"; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-  .cambio { font-size: 1.1rem; font-weight: 800; margin: 12px 0; min-height: 1.5em; }
+  .billetes button.elegido { background: var(--pistacho); color: var(--espresso); box-shadow: none; }
+  input[type=number] { width: 100%; font: 800 1.3rem "Figtree"; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+  .cambio { font-size: 1.15rem; font-weight: 800; margin: 12px 0; min-height: 1.5em; }
   .cambio.ok { color: var(--ok); } .cambio.mal { color: var(--danger); }
-  .toast { position: fixed; left: 50%; top: 20px; transform: translateX(-50%); background: var(--ok); color: #fff; padding: 10px 18px; border-radius: 30px; font-weight: 800; z-index: 20; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .toast.on { opacity: 1; }
+  .cambio.bump { animation: bump .3s var(--spring); }
+
+  .toast {
+    position: fixed; left: 50%; top: 16px; z-index: 20; display: flex; align-items: center; gap: 8px;
+    background: var(--espresso); color: #FFF4E6; padding: 12px 20px; border-radius: 999px; font-weight: 800;
+    transform: translate(-50%, -140%); transition: transform .45s var(--spring); pointer-events: none;
+    box-shadow: 0 10px 24px -10px rgba(0,0,0,.5);
+  }
+  .toast.on { transform: translate(-50%, 0); }
+  .toast i { font-style: normal; background: var(--pistacho); color: var(--espresso); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; }
+
+  /* ---------- Animaciones ---------- */
+  @keyframes desenrollar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes caer { from { opacity: 0; transform: translateY(-14px) rotate(-12deg); } to { opacity: 1; transform: none; } }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(.93); } 70% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  @keyframes brinco { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  @keyframes bump { 0% { transform: translateY(0); } 40% { transform: translateY(-4px) scale(1.06); } 100% { transform: none; } }
+  @keyframes deslizar { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+  @keyframes salir { to { opacity: 0; transform: translateX(30px); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes aparecer-fondo { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes vapor { 0% { opacity: 0; transform: translateY(2px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-6px); } }
+  .logo .vapor path { animation: vapor 2.8s ease-in-out infinite; }
+  .logo .vapor path:nth-child(2) { animation-delay: 1.4s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="top">
-    <h1>☕ Caja Cafetería</h1>
-    <div class="hoy">Hoy llevas<b id="hoyTotal">$0</b></div>
-  </div>
-  <nav role="tablist">
-    <button role="tab" data-tab="vender" aria-selected="true">Vender</button>
-    <button role="tab" data-tab="resumen" aria-selected="false">Resumen</button>
-    <button role="tab" data-tab="ventas" aria-selected="false">Ventas</button>
-  </nav>
-</header>
+<div class="cabecera">
+  <header>
+    <div class="top">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo de El Rincón del Café: un frappé y unos hotcakes">
+        <circle cx="32" cy="32" r="31" fill="#BFE0CB"/>
+        <!-- vapor de los hotcakes -->
+        <g class="vapor" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round">
+          <path d="M42 24c-2-2 2-4 0-6"/>
+          <path d="M49 24c-2-2 2-4 0-6"/>
+        </g>
+        <!-- plato -->
+        <ellipse cx="44" cy="51" rx="15" ry="3.5" fill="#FFFDF8"/>
+        <!-- hotcakes -->
+        <rect x="31" y="43" width="26" height="7" rx="3.5" fill="#B9762F"/>
+        <rect x="31" y="43" width="26" height="3" rx="1.5" fill="#E2A045"/>
+        <rect x="32" y="36" width="24" height="7" rx="3.5" fill="#B9762F"/>
+        <rect x="32" y="36" width="24" height="3" rx="1.5" fill="#E2A045"/>
+        <rect x="33" y="29" width="22" height="7" rx="3.5" fill="#B9762F"/>
+        <rect x="33" y="29" width="22" height="3" rx="1.5" fill="#E8B060"/>
+        <!-- miel -->
+        <path d="M35 30h18c0 2-1 3-2 3s-1 4-2.5 4-1-3-2.5-3-1.5 6-3 6-1.5-6-3-6-1 2-2.5 2S35 32 35 30z" fill="#7A4B33"/>
+        <!-- mantequilla -->
+        <rect x="40" y="25.5" width="8" height="5" rx="1.5" fill="#FFE08A"/>
+        <!-- popote -->
+        <path d="M25 6 L21 24" stroke="#EE7A8C" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- vaso del frappé -->
+        <path d="M9 26 H31 L28.5 54 Q28.3 56 26.3 56 H13.7 Q11.7 56 11.5 54 Z" fill="#C89573"/>
+        <path d="M10.3 38 H29.7 L29.1 45 H10.9 Z" fill="#7A4B33"/>
+        <path d="M13 29 L14 52" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+        <!-- tapa y crema -->
+        <rect x="7.5" y="24" width="25" height="4" rx="2" fill="#FFFDF8"/>
+        <circle cx="13" cy="22" r="5" fill="#FFFDF8"/>
+        <circle cx="27" cy="22" r="5" fill="#FFFDF8"/>
+        <circle cx="20" cy="18.5" r="6.5" fill="#FFFDF8"/>
+        <path d="M14 21 q3 2 6 0 q3 -2 6 0" stroke="#E2A045" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <!-- cereza -->
+        <circle cx="20" cy="11.5" r="3.2" fill="#EE7A8C"/>
+        <path d="M20 8.5 q1 -3 3.5 -3.5" stroke="#2B1810" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="marca">
+        <h1>El Rincón del Café</h1>
+        <p>Caja</p>
+      </div>
+      <div class="hoy">Hoy llevas<b id="hoyTotal">$0</b></div>
+    </div>
+    <nav role="tablist" aria-label="Secciones">
+      <span class="pastilla" aria-hidden="true"></span>
+      <button role="tab" data-tab="vender" aria-selected="true">Vender</button>
+      <button role="tab" data-tab="resumen" aria-selected="false">Resumen</button>
+      <button role="tab" data-tab="ventas" aria-selected="false">Ventas</button>
+    </nav>
+  </header>
+  <div class="toldo" aria-hidden="true"></div>
+</div>
 
 <main>
   <section id="vender">
+    <h2 class="titulo">Menú</h2>
     <div class="grid" id="productos"></div>
   </section>
 
   <section id="resumen" hidden>
-    <div class="fila" style="margin-bottom:14px">
-      <label for="dia" style="font-weight:800">Día:</label>
+    <div class="dia">
+      <label for="dia">Día</label>
       <select id="dia"></select>
     </div>
-    <div class="tarjetas">
-      <div class="tarjeta"><div class="k">Dinero que entró</div><div class="v" id="rTotal">$0</div></div>
+    <div class="tarjetas cuatro">
+      <div class="tarjeta destacada"><div class="k">Dinero que entró</div><div class="v" id="rTotal">$0</div></div>
       <div class="tarjeta"><div class="k">Ventas</div><div class="v" id="rVentas">0</div></div>
       <div class="tarjeta"><div class="k">Productos vendidos</div><div class="v" id="rPiezas">0</div></div>
-      <div class="tarjeta"><div class="k">Ticket promedio</div><div class="v" id="rProm">$0</div></div>
+      <div class="tarjeta"><div class="k">Promedio por venta</div><div class="v" id="rProm">$0</div></div>
     </div>
-    <h2>Por producto</h2>
+    <h2 class="titulo">Por producto</h2>
     <div class="tabla" id="rTabla"></div>
-    <h2>Todo el proyecto</h2>
+    <h2 class="titulo">Todo el proyecto</h2>
     <div class="tarjetas">
       <div class="tarjeta"><div class="k">Total acumulado</div><div class="v" id="gTotal">$0</div></div>
       <div class="tarjeta"><div class="k">Días con ventas</div><div class="v" id="gDias">0</div></div>
@@ -180,12 +322,13 @@
   </section>
 
   <section id="ventas" hidden>
+    <h2 class="titulo">Ventas</h2>
     <div id="lista"></div>
   </section>
 </main>
 
 <div class="barra" id="barra">
-  <div class="barra-in">
+  <div class="ticket">
     <div class="lineas" id="lineas"></div>
     <div class="fila">
       <div class="total"><small>Total del pedido</small><span id="total">$0</span></div>
@@ -196,7 +339,7 @@
 </div>
 
 <dialog id="dlg">
-  <h3>Cobrar</h3>
+  <h3>Total a cobrar</h3>
   <div class="grande" id="dTotal">$0</div>
   <label for="pago" style="font-weight:800">¿Con cuánto paga?</label>
   <div class="billetes" id="billetes"></div>
@@ -208,17 +351,17 @@
   </div>
 </dialog>
 
-<div class="toast" id="toast">Venta registrada ✓</div>
+<div class="toast" id="toast" role="status"><i>✓</i><span>Venta registrada</span></div>
 
 <script>
 const PRODUCTOS = [
-  { id: "waffle",    nombre: "Waffles",       precio: 30, emo: "🧇" },
-  { id: "frappe",    nombre: "Frappés",       precio: 35, emo: "🥤" },
-  { id: "hotcakes",  nombre: "Mini hotcakes", precio: 25, emo: "🥞" },
-  { id: "papas",     nombre: "Papas",         precio: 20, emo: "🍟" },
-  { id: "palomitas", nombre: "Palomitas",     precio: 20, emo: "🍿" },
-  { id: "agua",      nombre: "Aguas",         precio: 8,  emo: "💧" },
-  { id: "coca",      nombre: "Cocas",         precio: 25, emo: "🥫" },
+  { id: "waffle",    nombre: "Waffles",       precio: 30, emo: "🧇", tinte: "#F7DFB5" },
+  { id: "frappe",    nombre: "Frappés",       precio: 35, emo: "🥤", tinte: "#E9D3C3" },
+  { id: "hotcakes",  nombre: "Mini hotcakes", precio: 25, emo: "🥞", tinte: "#FBE3C4" },
+  { id: "papas",     nombre: "Papas",         precio: 20, emo: "🍟", tinte: "#FCE7A8" },
+  { id: "palomitas", nombre: "Palomitas",     precio: 20, emo: "🍿", tinte: "#FAD3D9" },
+  { id: "agua",      nombre: "Aguas",         precio: 8,  emo: "💧", tinte: "#D4ECF2" },
+  { id: "coca",      nombre: "Cocas",         precio: 25, emo: "🥫", tinte: "#F6CFCB" },
 ];
 const KEY = "cafeteria-ventas-v1";
 const $ = s => document.querySelector(s);
@@ -227,57 +370,75 @@ const diaDe = ts => { const d = new Date(ts); return d.getFullYear() + "-" + Str
 const hoy = () => diaDe(Date.now());
 const nombreDia = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d).toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" }); };
 const prod = id => PRODUCTOS.find(p => p.id === id);
+const reanimar = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
 let ventas = [];
 try { ventas = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { ventas = []; }
 const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(ventas)); } catch (e) {} };
 
-let pedido = {}; // id -> cantidad
+let pedido = {};
+let ultimo = null;
+let ventaNueva = null;
 const totalPedido = () => Object.entries(pedido).reduce((s, [id, c]) => s + prod(id).precio * c, 0);
 
-function pintarProductos() {
-  $("#productos").innerHTML = PRODUCTOS.map(p => `
-    <button class="prod" data-id="${p.id}">
-      ${pedido[p.id] ? `<span class="cant">${pedido[p.id]}</span>` : ""}
-      <div class="emo">${p.emo}</div>
-      <div class="nom">${p.nombre}</div>
-      <div class="pre">${peso(p.precio)}</div>
-    </button>`).join("");
-}
-function pintarPedido() {
-  const items = Object.entries(pedido).filter(([, c]) => c > 0);
+// Menú (se dibuja una sola vez)
+$("#productos").innerHTML = PRODUCTOS.map((p, i) => `
+  <button class="prod entrada" data-id="${p.id}" style="--i:${i};--tinte:${p.tinte}" aria-label="Agregar ${p.nombre}, ${peso(p.precio)}">
+    <span class="cant" aria-hidden="true"></span>
+    <div class="plato" aria-hidden="true">${p.emo}</div>
+    <div class="nom">${p.nombre}</div>
+    <div class="pre">${peso(p.precio)}</div>
+  </button>`).join("");
+// quita la animación de entrada para que no se repita
+document.querySelectorAll(".prod").forEach(b => b.addEventListener("animationend", () => b.classList.remove("entrada"), { once: true }));
+
+function pintarPedido(cambioEn) {
+  document.querySelectorAll(".prod").forEach(b => {
+    const c = pedido[b.dataset.id] || 0, badge = b.querySelector(".cant");
+    if (c) badge.textContent = c;
+    badge.classList.toggle("on", c > 0);
+    if (c && b.dataset.id === cambioEn) reanimar(badge, "brinco");
+  });
+  const items = Object.entries(pedido);
   $("#lineas").innerHTML = items.length ? items.map(([id, c]) => `
-    <div class="linea">
+    <div class="linea${id === ultimo ? " nueva" : ""}">
       <span>${prod(id).emo} ${c} × ${prod(id).nombre}</span>
-      <span>${peso(prod(id).precio * c)}</span>
-      <button class="mini" data-menos="${id}" aria-label="Quitar uno">−</button>
-      <button class="mini" data-mas="${id}" aria-label="Agregar uno">+</button>
-    </div>`).join("") : `<div style="color:var(--muted)">Toca un producto para agregarlo al pedido</div>`;
-  $("#total").textContent = peso(totalPedido());
+      <span class="sub">${peso(prod(id).precio * c)}</span>
+      <button class="mini" data-menos="${id}" aria-label="Quitar un ${prod(id).nombre}">−</button>
+      <button class="mini" data-mas="${id}" aria-label="Agregar un ${prod(id).nombre}">+</button>
+    </div>`).join("") : `<div class="vacio-ticket">Toca un producto del menú para empezar el pedido.</div>`;
+  ultimo = null;
+  const t = $("#total"), nuevo = peso(totalPedido());
+  if (t.textContent !== nuevo) { t.textContent = nuevo; reanimar(t, "bump"); }
   $("#cobrar").disabled = $("#limpiar").disabled = !items.length;
-  pintarProductos();
 }
 function cambiar(id, d) {
+  if (!pedido[id] && d > 0) ultimo = id;
   pedido[id] = Math.max(0, (pedido[id] || 0) + d);
   if (!pedido[id]) delete pedido[id];
-  pintarPedido();
+  pintarPedido(id);
 }
 
-$("#productos").addEventListener("click", e => { const b = e.target.closest(".prod"); if (b) cambiar(b.dataset.id, 1); });
+$("#productos").addEventListener("click", e => {
+  const b = e.target.closest(".prod"); if (!b) return;
+  b.classList.remove("entrada"); reanimar(b, "pop");
+  cambiar(b.dataset.id, 1);
+});
 $("#lineas").addEventListener("click", e => {
-  if (e.target.dataset.menos) cambiar(e.target.dataset.menos, -1);
-  if (e.target.dataset.mas) cambiar(e.target.dataset.mas, 1);
+  const m = e.target.closest("[data-menos],[data-mas]"); if (!m) return;
+  cambiar(m.dataset.menos || m.dataset.mas, m.dataset.menos ? -1 : 1);
 });
 $("#limpiar").onclick = () => { pedido = {}; pintarPedido(); };
 
 // Cobro
 const dlg = $("#dlg");
 function calcCambio() {
-  const t = totalPedido(), v = $("#pago").value, p = Number(v);
-  const el = $("#cambio");
+  const t = totalPedido(), v = $("#pago").value, p = Number(v), el = $("#cambio");
+  document.querySelectorAll("#billetes button").forEach(b => b.classList.toggle("elegido", v !== "" && Number(b.dataset.b) === p));
   if (v === "") { el.textContent = ""; el.className = "cambio"; return; }
-  if (p < t) { el.textContent = "Faltan " + peso(t - p); el.className = "cambio mal"; }
-  else { el.textContent = "Cambio: " + peso(p - t); el.className = "cambio ok"; }
+  el.textContent = p < t ? "Faltan " + peso(t - p) : "Cambio: " + peso(p - t);
+  el.className = "cambio " + (p < t ? "mal" : "ok");
+  reanimar(el, "bump");
 }
 $("#cobrar").onclick = () => {
   const t = totalPedido();
@@ -292,29 +453,30 @@ $("#billetes").addEventListener("click", e => { if (e.target.dataset.b) { $("#pa
 $("#pago").addEventListener("input", calcCambio);
 $("#cancelar").onclick = () => dlg.close();
 $("#confirmar").onclick = () => {
-  const t = totalPedido();
-  const v = $("#pago").value;
-  if (v !== "" && Number(v) < t) { $("#pago").focus(); return; }
-  ventas.push({
+  const t = totalPedido(), v = $("#pago").value;
+  if (v !== "" && Number(v) < t) { $("#pago").focus(); reanimar($("#cambio"), "bump"); return; }
+  const venta = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     ts: Date.now(),
     items: Object.entries(pedido).map(([id, c]) => ({ id, nombre: prod(id).nombre, precio: prod(id).precio, cantidad: c })),
     total: t,
-  });
+  };
+  ventas.push(venta);
+  ventaNueva = venta.id;
   guardar();
   pedido = {};
   dlg.close();
   pintarPedido();
   pintarTodo();
-  const tt = $("#toast"); tt.classList.add("on"); setTimeout(() => tt.classList.remove("on"), 1400);
+  const tt = $("#toast"); tt.classList.add("on"); setTimeout(() => tt.classList.remove("on"), 1600);
 };
 
 // Resumen
 function dias() { return [...new Set(ventas.map(v => diaDe(v.ts)).concat(hoy()))].sort().reverse(); }
 function pintarResumen() {
-  const sel = $("#dia"), actual = sel.value || hoy();
-  sel.innerHTML = dias().map(d => `<option value="${d}">${d === hoy() ? "Hoy" : nombreDia(d)}</option>`).join("");
-  sel.value = dias().includes(actual) ? actual : hoy();
+  const sel = $("#dia"), actual = sel.value || hoy(), ds = dias();
+  sel.innerHTML = ds.map(d => `<option value="${d}">${d === hoy() ? "Hoy" : nombreDia(d)}</option>`).join("");
+  sel.value = ds.includes(actual) ? actual : hoy();
   const vs = ventas.filter(v => diaDe(v.ts) === sel.value);
   const total = vs.reduce((s, v) => s + v.total, 0);
   const porProd = {};
@@ -330,7 +492,8 @@ function pintarResumen() {
   const max = Math.max(1, ...Object.values(porProd).map(x => x.dinero));
   const filas = PRODUCTOS.map(p => ({ p, ...(porProd[p.id] || { cant: 0, dinero: 0 }) })).sort((a, b) => b.dinero - a.dinero);
   $("#rTabla").innerHTML = `<div class="tr head"><span>Producto</span><span class="n">Vend.</span><span class="n">Dinero</span></div>` +
-    filas.map(f => `<div class="tr"><span>${f.p.emo} ${f.p.nombre}<div class="barrita"><i style="width:${f.dinero / max * 100}%"></i></div></span><span class="n">${f.cant}</span><span class="n">${peso(f.dinero)}</span></div>`).join("");
+    filas.map(f => `<div class="tr"><span>${f.p.emo} ${f.p.nombre}<div class="barrita"><i data-w="${f.dinero / max * 100}"></i></div></span><span class="n">${f.cant}</span><span class="n">${peso(f.dinero)}</span></div>`).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".barrita i").forEach(i => i.style.width = i.dataset.w + "%")));
   $("#gTotal").textContent = peso(ventas.reduce((s, v) => s + v.total, 0));
   $("#gDias").textContent = new Set(ventas.map(v => diaDe(v.ts))).size;
 }
@@ -340,18 +503,23 @@ $("#dia").onchange = pintarResumen;
 function pintarVentas() {
   const vs = [...ventas].sort((a, b) => b.ts - a.ts);
   $("#lista").innerHTML = vs.length ? vs.map(v => `
-    <div class="venta">
+    <div class="venta${v.id === ventaNueva ? " nueva" : ""}" data-id="${v.id}">
+      <div class="taza" aria-hidden="true">${prod(v.items[0].id)?.emo || "☕"}</div>
       <div class="info">
         <div class="hora">${diaDe(v.ts) === hoy() ? "Hoy" : nombreDia(diaDe(v.ts))}, ${new Date(v.ts).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}</div>
         <div class="det">${v.items.map(i => i.cantidad + " " + i.nombre).join(", ")}</div>
       </div>
       <div class="monto">${peso(v.total)}</div>
       <button class="mini" data-borrar="${v.id}" aria-label="Borrar venta" title="Borrar venta">✕</button>
-    </div>`).join("") : `<div class="vacio">Todavía no hay ventas registradas.</div>`;
+    </div>`).join("") : `<div class="vacio"><span class="grande-emo">☕</span>Aún no hay ventas. Registra la primera desde Vender.</div>`;
+  ventaNueva = null;
 }
 $("#lista").addEventListener("click", e => {
-  const id = e.target.dataset.borrar;
-  if (id && confirm("¿Borrar esta venta? (por si fue un error)")) { ventas = ventas.filter(v => v.id !== id); guardar(); pintarTodo(); }
+  const b = e.target.closest("[data-borrar]"); if (!b) return;
+  if (!confirm("¿Borrar esta venta? Úsalo si se registró por error.")) return;
+  const fila = b.closest(".venta");
+  fila.classList.add("sale");
+  setTimeout(() => { ventas = ventas.filter(v => v.id !== b.dataset.borrar); guardar(); pintarTodo(); }, 280);
 });
 
 $("#exportar").onclick = () => {
@@ -360,20 +528,30 @@ $("#exportar").onclick = () => {
   const csv = "﻿" + filas.map(f => f.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-  a.download = "ventas-cafeteria-" + hoy() + ".csv";
+  a.download = "ventas-rincon-del-cafe-" + hoy() + ".csv";
   a.click();
 };
 $("#borrarTodo").onclick = () => {
   if (confirm("¿Borrar TODAS las ventas? Esto no se puede deshacer.") && confirm("¿Seguro? Descarga el Excel antes si lo necesitas.")) { ventas = []; guardar(); pintarTodo(); }
 };
 
-// Pestañas
+// Pestañas con pastilla deslizante
+const pastilla = $("nav .pastilla");
+function moverPastilla(b) { pastilla.style.width = b.offsetWidth + "px"; pastilla.style.transform = `translateX(${b.offsetLeft - 4}px)`; }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
-  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== b.dataset.tab);
+  document.querySelectorAll("main section").forEach(s => {
+    s.hidden = s.id !== b.dataset.tab;
+    if (!s.hidden) reanimar(s, "entra");
+  });
   $("#barra").hidden = b.dataset.tab !== "vender";
-  window.scrollTo(0, 0);
+  moverPastilla(b);
+  if (b.dataset.tab === "resumen") pintarResumen();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
+addEventListener("resize", () => moverPastilla($('nav button[aria-selected="true"]')));
+moverPastilla($('nav button[aria-selected="true"]'));
+document.fonts && document.fonts.ready.then(() => moverPastilla($('nav button[aria-selected="true"]')));
 
 function pintarTodo() {
   $("#hoyTotal").textContent = peso(ventas.filter(v => diaDe(v.ts) === hoy()).reduce((s, v) => s + v.total, 0));

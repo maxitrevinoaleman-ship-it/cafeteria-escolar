@@ -1,6 +1,8 @@
-# ☕ Caja Cafetería
+# El Rincón del Café ☕
 
-App para registrar el dinero que entra en la cafetería del proyecto escolar.
+<img src="logo.svg" width="96" alt="Logo: un frappé y unos hotcakes">
+
+App de caja para registrar el dinero que entra en la cafetería del proyecto escolar.
 
 **Abrir la app:** https://maxitrevinoaleman-ship-it.github.io/cafeteria-escolar/
 
