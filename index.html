@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a4a2b">
+<title>Caja Cafetería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf5ee;
+    --card: #ffffff;
+    --ink: #2b1d14;
+    --muted: #8a7363;
+    --line: #eadccf;
+    --brand: #7a4a2b;
+    --brand-ink: #ffffff;
+    --accent: #e8a33d;
+    --ok: #2f8a57;
+    --danger: #c0392b;
+    --shadow: 0 2px 10px rgba(80, 45, 20, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1410;
+      --card: #2a1f18;
+      --ink: #f6ece3;
+      --muted: #b59c8a;
+      --line: #3d2e24;
+      --brand: #d08a52;
+      --brand-ink: #1c1410;
+      --accent: #f0b354;
+      --ok: #4cc27f;
+      --danger: #ef6b5b;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Nunito", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header {
+    background: var(--brand);
+    color: var(--brand-ink);
+    padding: 14px 16px 0;
+    position: sticky; top: 0; z-index: 5;
+  }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; max-width: 900px; margin: 0 auto; }
+  h1 { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.35rem; margin: 0; }
+  .hoy { font-size: .9rem; opacity: .9; text-align: right; }
+  .hoy b { font-size: 1.15rem; display: block; }
+  nav { display: flex; gap: 4px; max-width: 900px; margin: 10px auto 0; }
+  nav button {
+    flex: 1; border: 0; background: transparent; color: var(--brand-ink);
+    font: 800 .95rem "Nunito", sans-serif; padding: 10px 4px; opacity: .7;
+    border-bottom: 3px solid transparent; cursor: pointer;
+  }
+  nav button[aria-selected="true"] { opacity: 1; border-bottom-color: var(--accent); }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; padding-bottom: 200px; }
+  section[hidden] { display: none; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .prod {
+    position: relative; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 16px; padding: 14px 12px; text-align: left; cursor: pointer;
+    box-shadow: var(--shadow); font-family: inherit; min-height: 104px;
+    transition: transform .08s;
+  }
+  .prod:active { transform: scale(.97); }
+  .prod .emo { font-size: 1.9rem; line-height: 1; }
+  .prod .nom { font-weight: 800; margin-top: 8px; font-size: 1rem; }
+  .prod .pre { color: var(--muted); font-weight: 600; }
+  .prod .cant {
+    position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; border-radius: 14px;
+    background: var(--accent); color: #2b1d14; font-weight: 800; display: grid; place-items: center; padding: 0 8px;
+  }
+
+  .barra {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+    background: var(--card); border-top: 1px solid var(--line);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(0,0,0,.08);
+  }
+  .barra-in { max-width: 900px; margin: 0 auto; }
+  .lineas { max-height: 92px; overflow-y: auto; font-size: .92rem; margin-bottom: 8px; }
+  .linea { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+  .linea span:first-child { flex: 1; }
+  .mini { border: 1px solid var(--line); background: transparent; color: var(--ink); width: 30px; height: 30px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+  .fila { display: flex; gap: 10px; align-items: center; }
+  .total { flex: 1; font-family: "Fraunces", serif; font-size: 1.6rem; font-weight: 800; }
+  .total small { display: block; font-family: "Nunito"; font-size: .8rem; color: var(--muted); font-weight: 600; }
+  .btn {
+    border: 0; border-radius: 12px; padding: 14px 18px; font: 800 1rem "Nunito", sans-serif; cursor: pointer;
+    background: var(--brand); color: var(--brand-ink);
+  }
+  .btn.sec { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.peligro { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+  .btn:disabled { opacity: .4; cursor: default; }
+
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .tarjeta { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+  .tarjeta .k { color: var(--muted); font-size: .85rem; font-weight: 600; }
+  .tarjeta .v { font-family: "Fraunces", serif; font-size: 1.7rem; font-weight: 800; margin-top: 4px; }
+  h2 { font-family: "Fraunces", serif; font-size: 1.15rem; margin: 22px 0 10px; }
+  .tabla { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .tr { display: grid; grid-template-columns: 1fr 60px 90px; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: center; }
+  .tr:first-child { border-top: 0; }
+  .tr.head { color: var(--muted); font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+  .tr .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .barrita { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .barrita i { display: block; height: 100%; background: var(--accent); }
+
+  .venta { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+  .venta .info { flex: 1; }
+  .venta .hora { color: var(--muted); font-size: .85rem; font-weight: 600; }
+  .venta .det { font-size: .92rem; margin-top: 2px; }
+  .venta .monto { font-weight: 800; font-size: 1.1rem; }
+  .vacio { color: var(--muted); text-align: center; padding: 30px 10px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  select { font: 600 1rem "Nunito"; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+
+  dialog { border: 0; border-radius: 20px; padding: 20px; width: min(420px, calc(100% - 32px)); background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  dialog h3 { font-family: "Fraunces", serif; margin: 0 0 4px; font-size: 1.3rem; }
+  .grande { font-family: "Fraunces", serif; font-size: 2.2rem; font-weight: 800; margin: 4px 0 14px; }
+  .billetes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .billetes button { padding: 12px 0; }
+  input[type=number] { width: 100%; font: 800 1.3rem "Nunito"; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .cambio { font-size: 1.1rem; font-weight: 800; margin: 12px 0; min-height: 1.5em; }
+  .cambio.ok { color: var(--ok); } .cambio.mal { color: var(--danger); }
+  .toast { position: fixed; left: 50%; top: 20px; transform: translateX(-50%); background: var(--ok); color: #fff; padding: 10px 18px; border-radius: 30px; font-weight: 800; z-index: 20; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>☕ Caja Cafetería</h1>
+    <div class="hoy">Hoy llevas<b id="hoyTotal">$0</b></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="vender" aria-selected="true">Vender</button>
+    <button role="tab" data-tab="resumen" aria-selected="false">Resumen</button>
+    <button role="tab" data-tab="ventas" aria-selected="false">Ventas</button>
+  </nav>
+</header>
+
+<main>
+  <section id="vender">
+    <div class="grid" id="productos"></div>
+  </section>
+
+  <section id="resumen" hidden>
+    <div class="fila" style="margin-bottom:14px">
+      <label for="dia" style="font-weight:800">Día:</label>
+      <select id="dia"></select>
+    </div>
+    <div class="tarjetas">
+      <div class="tarjeta"><div class="k">Dinero que entró</div><div class="v" id="rTotal">$0</div></div>
+      <div class="tarjeta"><div class="k">Ventas</div><div class="v" id="rVentas">0</div></div>
+      <div class="tarjeta"><div class="k">Productos vendidos</div><div class="v" id="rPiezas">0</div></div>
+      <div class="tarjeta"><div class="k">Ticket promedio</div><div class="v" id="rProm">$0</div></div>
+    </div>
+    <h2>Por producto</h2>
+    <div class="tabla" id="rTabla"></div>
+    <h2>Todo el proyecto</h2>
+    <div class="tarjetas">
+      <div class="tarjeta"><div class="k">Total acumulado</div><div class="v" id="gTotal">$0</div></div>
+      <div class="tarjeta"><div class="k">Días con ventas</div><div class="v" id="gDias">0</div></div>
+    </div>
+    <div class="acciones">
+      <button class="btn sec" id="exportar">Descargar Excel (CSV)</button>
+      <button class="btn peligro" id="borrarTodo">Borrar todo</button>
+    </div>
+  </section>
+
+  <section id="ventas" hidden>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<div class="barra" id="barra">
+  <div class="barra-in">
+    <div class="lineas" id="lineas"></div>
+    <div class="fila">
+      <div class="total"><small>Total del pedido</small><span id="total">$0</span></div>
+      <button class="btn sec" id="limpiar">Borrar</button>
+      <button class="btn" id="cobrar">Cobrar</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <h3>Cobrar</h3>
+  <div class="grande" id="dTotal">$0</div>
+  <label for="pago" style="font-weight:800">¿Con cuánto paga?</label>
+  <div class="billetes" id="billetes"></div>
+  <input type="number" id="pago" inputmode="numeric" min="0" placeholder="Monto recibido">
+  <div class="cambio" id="cambio"></div>
+  <div class="fila">
+    <button class="btn sec" id="cancelar" style="flex:1">Cancelar</button>
+    <button class="btn" id="confirmar" style="flex:2">Registrar venta</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast">Venta registrada ✓</div>
+
+<script>
+const PRODUCTOS = [
+  { id: "waffle",    nombre: "Waffles",       precio: 30, emo: "🧇" },
+  { id: "frappe",    nombre: "Frappés",       precio: 35, emo: "🥤" },
+  { id: "hotcakes",  nombre: "Mini hotcakes", precio: 25, emo: "🥞" },
+  { id: "papas",     nombre: "Papas",         precio: 20, emo: "🍟" },
+  { id: "palomitas", nombre: "Palomitas",     precio: 20, emo: "🍿" },
+  { id: "agua",      nombre: "Aguas",         precio: 8,  emo: "💧" },
+  { id: "coca",      nombre: "Cocas",         precio: 25, emo: "🥫" },
+];
+const KEY = "cafeteria-ventas-v1";
+const $ = s => document.querySelector(s);
+const peso = n => "$" + n.toLocaleString("es-MX");
+const diaDe = ts => { const d = new Date(ts); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+const hoy = () => diaDe(Date.now());
+const nombreDia = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d).toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" }); };
+const prod = id => PRODUCTOS.find(p => p.id === id);
+
+let ventas = [];
+try { ventas = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { ventas = []; }
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(ventas)); } catch (e) {} };
+
+let pedido = {}; // id -> cantidad
+const totalPedido = () => Object.entries(pedido).reduce((s, [id, c]) => s + prod(id).precio * c, 0);
+
+function pintarProductos() {
+  $("#productos").innerHTML = PRODUCTOS.map(p => `
+    <button class="prod" data-id="${p.id}">
+      ${pedido[p.id] ? `<span class="cant">${pedido[p.id]}</span>` : ""}
+      <div class="emo">${p.emo}</div>
+      <div class="nom">${p.nombre}</div>
+      <div class="pre">${peso(p.precio)}</div>
+    </button>`).join("");
+}
+function pintarPedido() {
+  const items = Object.entries(pedido).filter(([, c]) => c > 0);
+  $("#lineas").innerHTML = items.length ? items.map(([id, c]) => `
+    <div class="linea">
+      <span>${prod(id).emo} ${c} × ${prod(id).nombre}</span>
+      <span>${peso(prod(id).precio * c)}</span>
+      <button class="mini" data-menos="${id}" aria-label="Quitar uno">−</button>
+      <button class="mini" data-mas="${id}" aria-label="Agregar uno">+</button>
+    </div>`).join("") : `<div style="color:var(--muted)">Toca un producto para agregarlo al pedido</div>`;
+  $("#total").textContent = peso(totalPedido());
+  $("#cobrar").disabled = $("#limpiar").disabled = !items.length;
+  pintarProductos();
+}
+function cambiar(id, d) {
+  pedido[id] = Math.max(0, (pedido[id] || 0) + d);
+  if (!pedido[id]) delete pedido[id];
+  pintarPedido();
+}
+
+$("#productos").addEventListener("click", e => { const b = e.target.closest(".prod"); if (b) cambiar(b.dataset.id, 1); });
+$("#lineas").addEventListener("click", e => {
+  if (e.target.dataset.menos) cambiar(e.target.dataset.menos, -1);
+  if (e.target.dataset.mas) cambiar(e.target.dataset.mas, 1);
+});
+$("#limpiar").onclick = () => { pedido = {}; pintarPedido(); };
+
+// Cobro
+const dlg = $("#dlg");
+function calcCambio() {
+  const t = totalPedido(), v = $("#pago").value, p = Number(v);
+  const el = $("#cambio");
+  if (v === "") { el.textContent = ""; el.className = "cambio"; return; }
+  if (p < t) { el.textContent = "Faltan " + peso(t - p); el.className = "cambio mal"; }
+  else { el.textContent = "Cambio: " + peso(p - t); el.className = "cambio ok"; }
+}
+$("#cobrar").onclick = () => {
+  const t = totalPedido();
+  $("#dTotal").textContent = peso(t);
+  const ops = [...new Set([t, 50, 100, 200, 500].filter(x => x >= t))].slice(0, 4);
+  $("#billetes").innerHTML = ops.map(x => `<button class="btn sec" data-b="${x}">${x === t ? "Exacto" : peso(x)}</button>`).join("");
+  $("#pago").value = "";
+  calcCambio();
+  dlg.showModal();
+};
+$("#billetes").addEventListener("click", e => { if (e.target.dataset.b) { $("#pago").value = e.target.dataset.b; calcCambio(); } });
+$("#pago").addEventListener("input", calcCambio);
+$("#cancelar").onclick = () => dlg.close();
+$("#confirmar").onclick = () => {
+  const t = totalPedido();
+  const v = $("#pago").value;
+  if (v !== "" && Number(v) < t) { $("#pago").focus(); return; }
+  ventas.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    ts: Date.now(),
+    items: Object.entries(pedido).map(([id, c]) => ({ id, nombre: prod(id).nombre, precio: prod(id).precio, cantidad: c })),
+    total: t,
+  });
+  guardar();
+  pedido = {};
+  dlg.close();
+  pintarPedido();
+  pintarTodo();
+  const tt = $("#toast"); tt.classList.add("on"); setTimeout(() => tt.classList.remove("on"), 1400);
+};
+
+// Resumen
+function dias() { return [...new Set(ventas.map(v => diaDe(v.ts)).concat(hoy()))].sort().reverse(); }
+function pintarResumen() {
+  const sel = $("#dia"), actual = sel.value || hoy();
+  sel.innerHTML = dias().map(d => `<option value="${d}">${d === hoy() ? "Hoy" : nombreDia(d)}</option>`).join("");
+  sel.value = dias().includes(actual) ? actual : hoy();
+  const vs = ventas.filter(v => diaDe(v.ts) === sel.value);
+  const total = vs.reduce((s, v) => s + v.total, 0);
+  const porProd = {};
+  vs.forEach(v => v.items.forEach(i => {
+    porProd[i.id] = porProd[i.id] || { cant: 0, dinero: 0 };
+    porProd[i.id].cant += i.cantidad; porProd[i.id].dinero += i.precio * i.cantidad;
+  }));
+  const piezas = Object.values(porProd).reduce((s, x) => s + x.cant, 0);
+  $("#rTotal").textContent = peso(total);
+  $("#rVentas").textContent = vs.length;
+  $("#rPiezas").textContent = piezas;
+  $("#rProm").textContent = peso(vs.length ? Math.round(total / vs.length) : 0);
+  const max = Math.max(1, ...Object.values(porProd).map(x => x.dinero));
+  const filas = PRODUCTOS.map(p => ({ p, ...(porProd[p.id] || { cant: 0, dinero: 0 }) })).sort((a, b) => b.dinero - a.dinero);
+  $("#rTabla").innerHTML = `<div class="tr head"><span>Producto</span><span class="n">Vend.</span><span class="n">Dinero</span></div>` +
+    filas.map(f => `<div class="tr"><span>${f.p.emo} ${f.p.nombre}<div class="barrita"><i style="width:${f.dinero / max * 100}%"></i></div></span><span class="n">${f.cant}</span><span class="n">${peso(f.dinero)}</span></div>`).join("");
+  $("#gTotal").textContent = peso(ventas.reduce((s, v) => s + v.total, 0));
+  $("#gDias").textContent = new Set(ventas.map(v => diaDe(v.ts))).size;
+}
+$("#dia").onchange = pintarResumen;
+
+// Lista de ventas
+function pintarVentas() {
+  const vs = [...ventas].sort((a, b) => b.ts - a.ts);
+  $("#lista").innerHTML = vs.length ? vs.map(v => `
+    <div class="venta">
+      <div class="info">
+        <div class="hora">${diaDe(v.ts) === hoy() ? "Hoy" : nombreDia(diaDe(v.ts))}, ${new Date(v.ts).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}</div>
+        <div class="det">${v.items.map(i => i.cantidad + " " + i.nombre).join(", ")}</div>
+      </div>
+      <div class="monto">${peso(v.total)}</div>
+      <button class="mini" data-borrar="${v.id}" aria-label="Borrar venta" title="Borrar venta">✕</button>
+    </div>`).join("") : `<div class="vacio">Todavía no hay ventas registradas.</div>`;
+}
+$("#lista").addEventListener("click", e => {
+  const id = e.target.dataset.borrar;
+  if (id && confirm("¿Borrar esta venta? (por si fue un error)")) { ventas = ventas.filter(v => v.id !== id); guardar(); pintarTodo(); }
+});
+
+$("#exportar").onclick = () => {
+  const filas = [["Fecha", "Hora", "Producto", "Cantidad", "Precio", "Subtotal", "Venta"]];
+  ventas.forEach(v => v.items.forEach(i => filas.push([diaDe(v.ts), new Date(v.ts).toLocaleTimeString("es-MX"), i.nombre, i.cantidad, i.precio, i.precio * i.cantidad, v.id])));
+  const csv = "﻿" + filas.map(f => f.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "ventas-cafeteria-" + hoy() + ".csv";
+  a.click();
+};
+$("#borrarTodo").onclick = () => {
+  if (confirm("¿Borrar TODAS las ventas? Esto no se puede deshacer.") && confirm("¿Seguro? Descarga el Excel antes si lo necesitas.")) { ventas = []; guardar(); pintarTodo(); }
+};
+
+// Pestañas
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== b.dataset.tab);
+  $("#barra").hidden = b.dataset.tab !== "vender";
+  window.scrollTo(0, 0);
+});
+
+function pintarTodo() {
+  $("#hoyTotal").textContent = peso(ventas.filter(v => diaDe(v.ts) === hoy()).reduce((s, v) => s + v.total, 0));
+  pintarResumen();
+  pintarVentas();
+}
+pintarPedido();
+pintarTodo();
+</script>
+</body>
+</html>
