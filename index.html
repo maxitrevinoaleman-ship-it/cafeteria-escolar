@@ -3,563 +3,576 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2B1810">
-<title>El Rincón del Café</title>
+<meta name="theme-color" content="#3B1F0B">
+<meta name="color-scheme" content="light">
+<title>El Rincón del Café · Ventas</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&family=Caveat:wght@600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --espresso: #2B1810;
-    --mocha: #7A4B33;
-    --caramel: #E2A045;
-    --pistacho: #BFE0CB;
-    --fresa: #EE7A8C;
-    --leche: #FFFDF8;
+/* Estilo de La Tostada: paleta Atardecer (#3B1F0B → #B8641B) + Crema #F6EFE4.
+   Cada producto lleva un color de las otras paletas del canal para distinguirlo en las gráficas. */
+:root{
+  --cafe:#3B1F0B; --caramelo:#B8641B; --crema:#F6EFE4; --leche:#FFFBF4; --naranja:#E8873A; --durazno:#F7D9B9;
+  --muted:#7A5C46; --linea:rgba(59,31,11,.12);
+  --sombra:0 24px 50px -24px rgba(59,31,11,.45);
+  --rebote:cubic-bezier(.34,1.56,.64,1); --suave:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--crema);color:var(--cafe);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button,input{font-family:inherit}
+h1,h2,h3{font-family:'Fraunces',serif;font-variation-settings:"SOFT" 100;line-height:1}
+.mano{font-family:'Caveat',cursive;color:var(--caramelo)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+.contenedor{width:min(1100px,100% - 32px);margin-inline:auto}
 
-    --bg: #EEF5EF;
-    --card: #FFFFFF;
-    --ink: #2B1810;
-    --muted: #7D6A5E;
-    --line: #DCE7DE;
-    --header: var(--espresso);
-    --header-ink: #FFF4E6;
-    --btn: var(--espresso);
-    --btn-ink: #FFF4E6;
-    --ok: #2E8B5C;
-    --danger: #C2413A;
-    --shadow: 0 1px 0 rgba(43,24,16,.06), 0 6px 18px -8px rgba(43,24,16,.22);
-    --ease: cubic-bezier(.2,.8,.2,1);
-    --spring: cubic-bezier(.34,1.56,.64,1);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1E130D;
-      --card: #2C1D15;
-      --ink: #FBEFE2;
-      --muted: #BFA593;
-      --line: #3E2B20;
-      --header: #140C08;
-      --btn: var(--caramel);
-      --btn-ink: #2B1810;
-      --ok: #5FCB8E;
-      --danger: #F07466;
-      --shadow: 0 6px 18px -10px rgba(0,0,0,.6);
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Figtree", system-ui, sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
-  button { font-family: inherit; }
-  :focus-visible { outline: 3px solid var(--caramel); outline-offset: 2px; }
+/* Pantalla de carga */
+.telon{position:fixed;inset:0;z-index:80;display:grid;place-items:center;align-content:center;gap:16px;background:var(--crema);transition:opacity .5s,visibility .5s}
+.telon.fuera{opacity:0;visibility:hidden;pointer-events:none}
+.telon svg{width:84px;height:84px;animation:caer .8s var(--rebote) both}
+.telon .mano{font-size:1.6rem}
+.telon .carga{width:140px;height:6px;border-radius:3px;background:var(--durazno);overflow:hidden}
+.telon .carga i{display:block;height:100%;background:var(--caramelo);animation:llenar .9s var(--suave) both}
 
-  /* ---------- Encabezado + toldo ---------- */
-  .cabecera { position: sticky; top: 0; z-index: 5; }
-  header { background: var(--header); color: var(--header-ink); padding: 12px 16px 10px; }
-  .top { display: flex; align-items: center; gap: 12px; max-width: 900px; margin: 0 auto; }
-  .logo { width: 52px; height: 52px; flex: none; animation: caer .7s var(--spring) .25s both; }
-  .marca { flex: 1; min-width: 0; }
-  .marca h1 { font-family: "Shrikhand", serif; font-weight: 400; font-size: 1.45rem; line-height: 1.05; margin: 0; letter-spacing: .01em; }
-  .marca p { margin: 2px 0 0; font-size: .85rem; opacity: .75; }
-  .hoy { text-align: right; font-size: .8rem; opacity: .9; }
-  .hoy b { display: block; font-family: "Shrikhand", serif; font-weight: 400; font-size: 1.35rem; color: var(--caramel); }
-  nav { display: flex; gap: 4px; max-width: 900px; margin: 12px auto 0; background: rgba(255,255,255,.08); padding: 4px; border-radius: 999px; position: relative; }
-  nav .pastilla { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: 999px; background: var(--caramel); transition: transform .35s var(--ease), width .35s var(--ease); }
-  nav button {
-    position: relative; flex: 1; border: 0; background: transparent; color: var(--header-ink);
-    font-weight: 800; font-size: .95rem; padding: 9px 4px; border-radius: 999px; cursor: pointer;
-    transition: color .3s;
-  }
-  nav button[aria-selected="true"] { color: var(--espresso); }
+/* Cinta de anuncio */
+.anuncio{background:var(--cafe);color:var(--crema);font-size:.85rem;font-weight:700;overflow:hidden;white-space:nowrap;padding:8px 0}
+.anuncio div{display:inline-block;animation:cinta 30s linear infinite}
+.anuncio span{margin:0 26px}
+@keyframes cinta{to{transform:translateX(-50%)}}
 
-  .toldo {
-    height: 24px;
-    background: repeating-linear-gradient(90deg, var(--pistacho) 0 24px, var(--leche) 24px 48px);
-    -webkit-mask: linear-gradient(#000 0 10px, transparent 10px), radial-gradient(circle 12px at 12px 10px, #000 97%, transparent 100%) 0 0 / 24px 24px repeat-x;
-            mask: linear-gradient(#000 0 10px, transparent 10px), radial-gradient(circle 12px at 12px 10px, #000 97%, transparent 100%) 0 0 / 24px 24px repeat-x;
-    transform-origin: top; animation: desenrollar .6s var(--ease) both;
-    filter: drop-shadow(0 3px 2px rgba(43,24,16,.15));
-  }
+/* Encabezado */
+header{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .3s}
+header.pegado{box-shadow:0 10px 30px -20px rgba(59,31,11,.5)}
+.nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cafe);min-width:0}
+.marca svg{width:46px;height:46px;flex:none;transition:transform .6s var(--rebote)}
+.marca:hover svg{transform:rotate(-15deg) scale(1.08)}
+.marca b{display:block;font-family:'Fraunces';font-weight:800;font-size:1.25rem}
+.marca small{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
+.pestanas{margin-left:auto;display:flex;gap:4px;background:var(--leche);padding:5px;border-radius:999px;position:relative;box-shadow:0 4px 0 rgba(59,31,11,.08)}
+.pestanas .pastilla{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--cafe);transition:transform .45s var(--rebote),width .45s var(--rebote)}
+.pestanas button{position:relative;z-index:1;border:0;background:none;color:var(--cafe);font-weight:800;font-size:.92rem;padding:10px 18px;border-radius:999px;cursor:pointer;transition:color .3s}
+.pestanas button[aria-selected="true"]{color:var(--crema)}
+@media (max-width:600px){.pestanas{margin-left:0;width:100%}.pestanas button{flex:1;padding:10px 4px}}
 
-  main { max-width: 900px; margin: 0 auto; padding: 8px 16px 230px; }
-  section[hidden] { display: none; }
-  section.entra { animation: aparecer .35s var(--ease); }
-  .titulo { font-family: "Shrikhand", serif; font-weight: 400; font-size: 1.3rem; margin: 10px 0 12px; color: var(--mocha); }
-  @media (prefers-color-scheme: dark) { .titulo { color: var(--caramel); } }
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:800 1rem 'Nunito';background:var(--cafe);color:var(--crema);text-decoration:none;padding:15px 26px;border-radius:999px;box-shadow:0 5px 0 var(--caramelo);transition:transform .25s var(--rebote),box-shadow .25s,background .25s,opacity .2s}
+.btn:hover:not(:disabled){transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 8px 0 var(--caramelo)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--caramelo)}
+.btn.naranja{background:var(--caramelo);box-shadow:0 5px 0 var(--cafe)}
+.btn.naranja:hover:not(:disabled){box-shadow:0 8px 0 var(--cafe)}
+.btn.claro{background:var(--leche);color:var(--cafe);box-shadow:0 5px 0 rgba(59,31,11,.2)}
+.btn.peligro{background:none;color:#B4231C;box-shadow:inset 0 0 0 2px currentColor}
+.btn:disabled{opacity:.4;cursor:default}
+.btn .ico{display:inline-block;transition:transform .35s var(--rebote)}.btn:hover .ico{transform:rotate(-12deg) scale(1.15)}
 
-  /* ---------- Menú ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; }
-  .prod {
-    position: relative; border: 0; background: var(--card); color: var(--ink);
-    border-radius: 22px; padding: 14px 12px 12px; text-align: center; cursor: pointer;
-    box-shadow: var(--shadow);
-  }
-  .prod.entrada { animation: aparecer .5s var(--ease) both; animation-delay: calc(.45s + var(--i) * .06s); }
-  .prod .plato {
-    width: 68px; height: 68px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
-    font-size: 2.1rem; background: var(--tinte);
-    box-shadow: inset 0 -4px 0 rgba(43,24,16,.08);
-  }
-  .prod .nom { font-weight: 800; margin-top: 10px; font-size: 1rem; }
-  .prod .pre { font-family: "Shrikhand", serif; color: var(--mocha); font-size: 1.1rem; margin-top: 2px; }
-  @media (prefers-color-scheme: dark) { .prod .pre { color: var(--caramel); } }
-  .prod.pop { animation: pop .38s var(--spring); }
-  .prod .cant {
-    position: absolute; top: 10px; right: 10px; min-width: 30px; height: 30px; border-radius: 15px;
-    background: var(--fresa); color: #fff; font-weight: 800; display: grid; place-items: center; padding: 0 8px;
-    transform: scale(0); transition: transform .3s var(--spring);
-  }
-  .prod .cant.on { transform: scale(1); }
-  .prod .cant.brinco { animation: brinco .35s var(--spring); }
+main{padding-bottom:40px}
+section.vista[hidden]{display:none}
+section.vista.entra{animation:aparece .5s var(--suave)}
 
-  /* ---------- Ticket inferior ---------- */
-  .barra {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
-    padding: 0 12px calc(12px + env(safe-area-inset-bottom));
-    transition: transform .35s var(--ease);
-  }
-  .barra[hidden] { display: block; transform: translateY(110%); pointer-events: none; }
-  .ticket {
-    max-width: 620px; margin: 0 auto; background: var(--card); padding: 16px 16px 14px;
-    border-radius: 4px 4px 18px 18px; box-shadow: 0 -6px 24px -8px rgba(43,24,16,.35);
-    position: relative;
-  }
-  .ticket::before {
-    content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: var(--card);
-    -webkit-mask: radial-gradient(circle 6px at 8px 10px, transparent 97%, #000 100%) 0 0 / 16px 10px repeat-x;
-            mask: radial-gradient(circle 6px at 8px 10px, transparent 97%, #000 100%) 0 0 / 16px 10px repeat-x;
-  }
-  .lineas { max-height: 96px; overflow-y: auto; font-size: .92rem; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px dashed var(--line); }
-  .linea { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
-  .linea.nueva { animation: deslizar .3s var(--ease); }
-  .linea span:first-child { flex: 1; }
-  .linea .sub { font-weight: 800; font-variant-numeric: tabular-nums; }
-  .vacio-ticket { color: var(--muted); }
-  .mini {
-    border: 0; background: var(--bg); color: var(--ink); width: 32px; height: 32px; border-radius: 50%;
-    font-weight: 800; font-size: 1rem; cursor: pointer; transition: transform .15s;
-  }
-  .mini:active { transform: scale(.88); }
-  .fila { display: flex; gap: 10px; align-items: center; }
-  .total { flex: 1; }
-  .total small { display: block; font-size: .8rem; color: var(--muted); font-weight: 600; }
-  .total span { display: inline-block; font-family: "Shrikhand", serif; font-size: 1.75rem; }
-  .total span.bump { animation: bump .3s var(--spring); }
-  .btn {
-    border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 800; font-size: 1rem; cursor: pointer;
-    background: var(--btn); color: var(--btn-ink); transition: transform .15s, opacity .2s;
-  }
-  .btn:active:not(:disabled) { transform: scale(.95); }
-  .btn.sec { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
-  .btn.peligro { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 2px var(--danger); }
-  .btn:disabled { opacity: .35; cursor: default; }
+/* ======= PANEL ======= */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;padding:4vh 0 2vh}
+.hero .mano{font-size:1.6rem;display:inline-block;transform:rotate(-3deg)}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.6rem);margin:12px 0 16px;letter-spacing:-.02em}
+.hero h1 .resalta{color:var(--caramelo);display:inline-block;animation:brinca 2.6s ease-in-out infinite}
+@keyframes brinca{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.hero p{font-size:1.08rem;line-height:1.6;max-width:440px;color:var(--muted)}
+.hero .acciones{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 
-  /* ---------- Resumen ---------- */
-  .tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 8px; }
-  @media (min-width: 640px) { .tarjetas.cuatro { grid-template-columns: repeat(4, 1fr); } }
-  .tarjeta { background: var(--card); border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow); }
-  .tarjeta.destacada { background: var(--espresso); color: #FFF4E6; }
-  .tarjeta.destacada .k { color: var(--pistacho); }
-  .tarjeta .k { color: var(--muted); font-size: .85rem; font-weight: 600; }
-  .tarjeta .v { font-family: "Shrikhand", serif; font-size: 1.6rem; margin-top: 4px; }
-  .tabla { background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
-  .tr { display: grid; grid-template-columns: 1fr 56px 84px; gap: 8px; padding: 11px 16px; border-top: 1px solid var(--line); align-items: center; }
-  .tr:first-child { border-top: 0; }
-  .tr.head { color: var(--muted); font-size: .82rem; font-weight: 800; }
-  .tr .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-  .barrita { height: 8px; background: var(--bg); border-radius: 4px; margin-top: 6px; overflow: hidden; }
-  .barrita i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--caramel), var(--fresa)); transition: width .8s var(--ease); }
-  .dia { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; }
-  .dia label { font-weight: 800; }
-  select { font: 600 1rem "Figtree"; padding: 9px 14px; border-radius: 999px; border: 0; background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
-  .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.caja-dinero{position:relative;background:linear-gradient(150deg,var(--cafe),#5C3112 55%,var(--caramelo));color:var(--crema);border-radius:36px;padding:28px 28px 26px;overflow:hidden;box-shadow:var(--sombra)}
+.caja-dinero::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(circle,rgba(232,135,58,.5),transparent 70%)}
+.caja-dinero .etq{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;opacity:.9;position:relative}
+.caja-dinero .etq i{width:10px;height:10px;border-radius:50%;background:#8FF0C0;animation:latido 1.8s infinite}
+.caja-dinero .grande{font-family:'Fraunces';font-weight:800;font-size:clamp(3rem,10vw,5rem);letter-spacing:-.03em;margin:10px 0 6px;position:relative}
+.caja-dinero .sub{opacity:.9;font-size:.95rem;position:relative;max-width:80%}
+.taza-anim{position:absolute;right:20px;bottom:16px;width:96px;height:96px}
+.taza-anim .tz{position:absolute;left:14px;bottom:8px;width:58px;height:44px;background:var(--leche);border-radius:0 0 46% 46%/0 0 60% 60%}
+.taza-anim .tz::after{content:"";position:absolute;right:-17px;top:8px;width:16px;height:20px;border:6px solid var(--leche);border-left:none;border-radius:0 50% 50% 0}
+.taza-anim .tz::before{content:"";position:absolute;left:4px;right:4px;top:-5px;height:10px;background:var(--cafe);border-radius:50%;border:3px solid var(--leche)}
+.vapor{position:absolute;bottom:58px;width:9px;height:34px;border-left:3px solid rgba(255,251,244,.85);border-radius:50%;opacity:0;animation:vapor 3s ease-in-out infinite}
+.vapor:nth-child(1){left:28px}.vapor:nth-child(2){left:42px;animation-delay:1s}.vapor:nth-child(3){left:56px;animation-delay:2s}
+@keyframes vapor{0%{transform:translateY(10px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-26px) scaleY(1.2) skewX(10deg);opacity:0}}
 
-  /* ---------- Ventas ---------- */
-  .venta { background: var(--card); border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; box-shadow: var(--shadow); }
-  .venta.nueva { animation: deslizar .4s var(--ease); }
-  .venta.sale { animation: salir .3s var(--ease) forwards; }
-  .venta .taza { width: 40px; height: 40px; border-radius: 50%; background: var(--pistacho); display: grid; place-items: center; font-size: 1.2rem; flex: none; }
-  .venta .info { flex: 1; min-width: 0; }
-  .venta .hora { color: var(--muted); font-size: .85rem; font-weight: 600; }
-  .venta .det { font-size: .92rem; margin-top: 2px; }
-  .venta .monto { font-family: "Shrikhand", serif; font-size: 1.15rem; }
-  .vacio { color: var(--muted); text-align: center; padding: 40px 10px; }
-  .vacio .grande-emo { font-size: 3rem; display: block; margin-bottom: 8px; }
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.cifra{background:var(--leche);border-radius:24px;padding:18px;box-shadow:0 6px 0 rgba(59,31,11,.07);transition:transform .4s var(--rebote)}
+.cifra:hover{transform:translateY(-5px) rotate(-1deg)}
+.cifra small{font-weight:700;color:var(--muted);font-size:.82rem}
+.cifra b{display:block;font-family:'Fraunces';font-weight:800;font-size:1.9rem;margin-top:6px}
+.cifra.estrella{background:var(--durazno)}
+.cifra.estrella b{font-size:1.35rem;display:flex;align-items:center;gap:8px}
+.cifra .mk{width:12px;height:12px;border-radius:4px;flex:none}
 
-  /* ---------- Cobro ---------- */
-  dialog { border: 0; border-radius: 26px; padding: 22px; width: min(420px, calc(100% - 32px)); background: var(--card); color: var(--ink); }
-  dialog[open] { animation: subir .4s var(--spring); }
-  dialog::backdrop { background: rgba(43,24,16,.5); animation: aparecer-fondo .3s ease; }
-  dialog h3 { margin: 0; font-size: 1rem; color: var(--muted); font-weight: 600; }
-  .grande { font-family: "Shrikhand", serif; font-size: 2.6rem; margin: 2px 0 14px; }
-  .billetes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
-  .billetes button { padding: 12px 0; }
-  .billetes button.elegido { background: var(--pistacho); color: var(--espresso); box-shadow: none; }
-  input[type=number] { width: 100%; font: 800 1.3rem "Figtree"; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
-  .cambio { font-size: 1.15rem; font-weight: 800; margin: 12px 0; min-height: 1.5em; }
-  .cambio.ok { color: var(--ok); } .cambio.mal { color: var(--danger); }
-  .cambio.bump { animation: bump .3s var(--spring); }
+/* Notitas que cambian solas */
+.notas-dia{display:flex;align-items:center;gap:16px;margin-top:22px;background:#FFE7B8;border-radius:20px;padding:14px 18px;box-shadow:0 8px 18px rgba(59,31,11,.12);transform:rotate(-.6deg)}
+.notas-dia .mano{font-size:1.3rem;flex:none}
+.notas-dia .txt{flex:1;min-width:0;font-weight:700;position:relative;min-height:1.5em}
+.notas-dia .txt span{position:absolute;inset:0;transition:opacity .5s,transform .5s var(--rebote)}
+.notas-dia .txt span.fuera{opacity:0;transform:translateY(10px)}
+.notas-dia .barra{width:60px;height:5px;border-radius:3px;background:rgba(59,31,11,.12);overflow:hidden;flex:none}
+.notas-dia .barra i{display:block;height:100%;background:var(--caramelo);transform-origin:left;transform:scaleX(0)}
 
-  .toast {
-    position: fixed; left: 50%; top: 16px; z-index: 20; display: flex; align-items: center; gap: 8px;
-    background: var(--espresso); color: #FFF4E6; padding: 12px 20px; border-radius: 999px; font-weight: 800;
-    transform: translate(-50%, -140%); transition: transform .45s var(--spring); pointer-events: none;
-    box-shadow: 0 10px 24px -10px rgba(0,0,0,.5);
-  }
-  .toast.on { transform: translate(-50%, 0); }
-  .toast i { font-style: normal; background: var(--pistacho); color: var(--espresso); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; }
+.cinta-prod{background:var(--caramelo);color:var(--leche);transform:rotate(-2deg);margin:36px -2vw;padding:16px 0;overflow:hidden;white-space:nowrap;box-shadow:0 8px 0 var(--cafe)}
+.cinta-prod div{display:inline-flex;animation:cinta 28s linear infinite}
+.cinta-prod span{font-family:'Fraunces';font-weight:700;font-size:clamp(1.2rem,2.6vw,1.8rem);margin:0 22px;display:flex;align-items:center;gap:22px}
+.cinta-prod span::after{content:"✺";color:var(--durazno)}
 
-  /* ---------- Animaciones ---------- */
-  @keyframes desenrollar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  @keyframes caer { from { opacity: 0; transform: translateY(-14px) rotate(-12deg); } to { opacity: 1; transform: none; } }
-  @keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(.93); } 70% { transform: scale(1.04); } 100% { transform: scale(1); } }
-  @keyframes brinco { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
-  @keyframes bump { 0% { transform: translateY(0); } 40% { transform: translateY(-4px) scale(1.06); } 100% { transform: none; } }
-  @keyframes deslizar { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
-  @keyframes salir { to { opacity: 0; transform: translateX(30px); } }
-  @keyframes subir { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
-  @keyframes aparecer-fondo { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes vapor { 0% { opacity: 0; transform: translateY(2px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-6px); } }
-  .logo .vapor path { animation: vapor 2.8s ease-in-out infinite; }
-  .logo .vapor path:nth-child(2) { animation-delay: 1.4s; }
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:34px 0 18px}
+.cab .mano{font-size:1.4rem;display:block;transform:rotate(-2deg)}
+.cab h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.seg{display:inline-flex;background:var(--leche);padding:4px;border-radius:999px;box-shadow:0 4px 0 rgba(59,31,11,.08)}
+.seg button{border:0;background:none;color:var(--cafe);font-weight:800;font-size:.86rem;padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--cafe);color:var(--crema)}
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  }
+.podio{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.lugar{position:relative;overflow:hidden;border-radius:28px;min-height:190px;display:flex;align-items:flex-end;color:#fff;background:var(--cafe);box-shadow:var(--sombra);border:5px solid var(--leche);transition:transform .45s var(--rebote)}
+.lugar:hover{transform:translateY(-6px) rotate(-1deg)}
+.lugar:first-child{min-height:240px}
+.lugar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--suave)}
+.lugar:hover img{transform:scale(1.08) rotate(1deg)}
+.lugar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(59,31,11,.85))}
+.lugar .txt{position:relative;z-index:1;padding:16px 18px;width:100%}
+.lugar .pos{position:absolute;z-index:2;top:12px;left:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:'Fraunces';font-weight:800;background:var(--leche);color:var(--cafe);font-size:1.1rem;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.lugar:first-child .pos{background:var(--naranja);color:#fff;animation:corona 2.4s ease-in-out infinite}
+@keyframes corona{50%{transform:rotate(-12deg) scale(1.1)}}
+.lugar .n{font-family:'Fraunces';font-weight:800;font-size:1.3rem}
+.lugar:first-child .n{font-size:1.8rem}
+.lugar .m{font-size:.88rem;opacity:.92;margin-top:2px;font-weight:700}
+.lugar .franja{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--c);z-index:1}
+.lugar.libre{background:var(--leche);color:var(--muted);align-items:center;justify-content:center;border:2px dashed var(--linea);box-shadow:none;font-family:'Caveat';font-size:1.5rem}
+.lugar.libre::after{display:none}
+
+.ranking{background:var(--leche);border-radius:28px;margin-top:16px;padding:6px 0;box-shadow:0 8px 0 rgba(59,31,11,.07)}
+.rk{display:grid;grid-template-columns:28px 50px 1fr auto;gap:14px;align-items:center;padding:12px 20px;border-top:2px dashed var(--linea)}
+.rk:first-child{border-top:0}
+.rk .i{font-family:'Fraunces';font-weight:800;color:var(--muted);text-align:center}
+.rk img,.rk .ph{width:50px;height:50px;border-radius:16px;object-fit:cover;background:var(--durazno);display:grid;place-items:center;font-size:1.4rem;transition:transform .4s var(--rebote)}
+.rk:hover img{transform:rotate(-8deg) scale(1.08)}
+.rk .nom{font-weight:800;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rk .nom small{color:var(--muted);font-weight:700}
+.rk .pista{height:12px;border-radius:6px;background:var(--crema);margin-top:8px;overflow:hidden}
+.rk .pista i{display:block;height:100%;width:0;border-radius:6px;background:var(--c);transition:width 1.1s var(--rebote)}
+.rk .der{text-align:right;min-width:80px}
+.rk .der b{display:block;font-family:'Fraunces';font-weight:800;font-size:1.2rem}
+.rk .der span{font-size:.78rem;color:var(--muted);font-weight:700}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.tarjeta{background:var(--leche);border-radius:28px;padding:22px;box-shadow:0 8px 0 rgba(59,31,11,.07)}
+.tarjeta h3{font-size:1.3rem;margin-bottom:4px}
+.tarjeta .mano{font-size:1.15rem}
+.barra100{display:flex;gap:3px;height:28px;margin:16px 0 14px}
+.barra100 i{display:block;height:100%;background:var(--c);flex:0 0 0;border-radius:8px;transition:flex-basis 1.1s var(--suave)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;font-weight:700}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda span::before{content:"";width:11px;height:11px;border-radius:4px;background:var(--c)}
+.horas{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:16px;border-bottom:2px solid var(--linea);padding-bottom:2px}
+.horas .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.horas .col i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:var(--caramelo);height:0;transition:height 1s var(--rebote)}
+.horas .col.top i{background:var(--naranja)}
+.horas .col b{font-size:.7rem;color:var(--muted)}
+.horas-et{display:flex;gap:6px;margin-top:6px}
+.horas-et span{flex:1;text-align:center;font-size:.68rem;color:var(--muted);font-weight:700;min-width:0}
+.sin-datos{color:var(--muted);text-align:center;padding:30px 10px;font-family:'Caveat';font-size:1.4rem}
+
+/* ======= AGREGAR VENTA ======= */
+.productos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{position:relative;border:0;background:var(--leche);border-radius:28px;padding:10px 10px 16px;text-align:left;cursor:pointer;color:var(--cafe);box-shadow:0 8px 0 rgba(59,31,11,.08);transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s}
+.prod:hover{box-shadow:var(--sombra)}
+.prod .foto{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1}
+.prod .foto img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--suave)}
+.prod:hover .foto img{transform:scale(1.1) rotate(2deg)}
+.prod .foto .emo{position:absolute;inset:0;display:none;place-items:center;font-size:3rem;background:var(--durazno)}
+.prod .foto.sin img{display:none}.prod .foto.sin .emo{display:grid}
+.prod .nom{display:block;font-family:'Fraunces';font-weight:700;font-size:1.25rem;margin:12px 6px 4px}
+.prod .pie{display:flex;justify-content:space-between;align-items:center;margin:0 6px}
+.prod .pre{font-family:'Fraunces';font-weight:800;font-size:1.35rem}
+.prod .mas{width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:800;transition:transform .35s var(--rebote)}
+.prod:hover .mas{transform:rotate(90deg) scale(1.1)}
+.prod .cant{position:absolute;top:2px;right:2px;z-index:2;min-width:38px;height:38px;border-radius:19px;background:var(--cafe);color:var(--crema);font-weight:800;font-size:1.05rem;display:grid;place-items:center;padding:0 10px;border:3px solid var(--leche);transform:scale(0);transition:transform .35s var(--rebote)}
+.prod .cant.on{transform:scale(1)}
+.prod .cant.brinco{animation:brinco .4s var(--rebote)}
+.prod.con{box-shadow:0 0 0 4px var(--c),0 8px 0 rgba(59,31,11,.08)}
+.prod.pop{animation:pop .4s var(--rebote)}
+.prod.entrada{animation:popin .6s var(--rebote) both;animation-delay:calc(var(--i) * .06s)}
+
+.ticket-bar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:0 12px calc(12px + env(safe-area-inset-bottom));transition:transform .5s var(--rebote)}
+.ticket-bar[hidden]{display:block;transform:translateY(120%);pointer-events:none}
+.ticket{max-width:700px;margin:0 auto;background:var(--leche);border-radius:28px;padding:16px 18px;box-shadow:0 -10px 40px -14px rgba(59,31,11,.45);border:3px solid var(--cafe)}
+.lineas{max-height:110px;overflow-y:auto;margin-bottom:10px;padding-bottom:10px;border-bottom:2px dashed var(--linea)}
+.linea{display:flex;align-items:center;gap:10px;padding:4px 0;font-weight:700}
+.linea.nueva{animation:desliza .35s var(--rebote)}
+.linea img{width:32px;height:32px;border-radius:10px;object-fit:cover;flex:none}
+.linea .txt{flex:1;min-width:0}
+.mini{border:0;background:var(--durazno);color:var(--cafe);width:32px;height:32px;border-radius:50%;font-weight:800;cursor:pointer;transition:transform .2s var(--rebote);flex:none}
+.mini:active{transform:scale(.85)}
+.vacio-t{color:var(--muted);font-family:'Caveat';font-size:1.3rem}
+.fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.total{flex:1;min-width:120px}
+.total small{display:block;font-size:.8rem;color:var(--muted);font-weight:700}
+.total span{display:inline-block;font-family:'Fraunces';font-weight:800;font-size:2rem}
+.total span.bump{animation:bump .35s var(--rebote)}
+.cambio-fila{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:700;font-size:.9rem;flex-wrap:wrap}
+.cambio-fila input{width:110px;border:2px solid var(--linea);border-radius:12px;padding:8px 10px;font:800 1rem 'Nunito';background:var(--crema);color:var(--cafe)}
+.cambio-fila input:focus{outline:none;border-color:var(--caramelo)}
+.cambio-fila .res{font-weight:800}
+.cambio-fila .res.ok{color:#2E7D4F}.cambio-fila .res.mal{color:#B4231C}
+body.vendiendo footer{padding-bottom:260px}
+
+/* ======= VENTAS ======= */
+.lista{background:var(--leche);border-radius:28px;box-shadow:0 8px 0 rgba(59,31,11,.07);overflow:hidden}
+.dia{padding:12px 20px;background:var(--durazno);font-family:'Fraunces';font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.venta{display:flex;gap:12px;align-items:center;padding:12px 20px;border-top:2px dashed var(--linea)}
+.venta.nueva{animation:desliza .5s var(--rebote)}
+.venta.sale{animation:salir .3s var(--suave) forwards}
+.venta .ft{width:48px;height:48px;border-radius:14px;overflow:hidden;flex:none;background:var(--durazno);display:grid;place-items:center;box-shadow:0 0 0 3px var(--c)}
+.venta .ft img{width:100%;height:100%;object-fit:cover}
+.venta .info{flex:1;min-width:0}
+.venta .hora{color:var(--muted);font-size:.8rem;font-weight:700}
+.venta .det{font-weight:700;margin-top:2px}
+.venta .monto{font-family:'Fraunces';font-weight:800;font-size:1.2rem}
+.acciones-fin{display:flex;justify-content:flex-end;margin-top:18px}
+
+footer{padding:24px 0 36px;color:var(--muted);font-size:.82rem;font-weight:600}
+footer .contenedor{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:2px dashed var(--linea);padding-top:18px}
+footer a{color:var(--caramelo)}
+
+/* Avisos, confeti y rastro */
+.aviso{position:fixed;left:50%;top:14px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--cafe);color:var(--crema);padding:10px 20px 10px 10px;border-radius:999px;font-weight:800;transform:translate(-50%,-170%);transition:transform .5s var(--rebote);pointer-events:none;box-shadow:var(--sombra)}
+.aviso.on{transform:translate(-50%,0)}
+.aviso i{font-style:normal;background:var(--naranja);width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.chispa{position:fixed;z-index:59;pointer-events:none;width:12px;height:16px;border-radius:50%;background:var(--c)}
+.granito{position:fixed;pointer-events:none;z-index:70;width:9px;height:13px;border-radius:50%;background:var(--cafe);animation:cae .9s ease-in forwards}
+@keyframes cae{to{transform:translateY(60px) rotate(220deg);opacity:0}}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--cafe);color:var(--crema);font-size:.82rem;font-weight:700;padding:8px 12px;border-radius:12px;opacity:0;transform:translate(-50%,calc(-100% - 12px));transition:opacity .15s;white-space:nowrap}
+.tip.on{opacity:1}
+
+@keyframes caer{from{opacity:0;transform:translateY(-20px) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes llenar{from{width:0}to{width:100%}}
+@keyframes aparece{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes popin{from{opacity:0;transform:scale(.85) translateY(20px)}}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(143,240,192,.6)}70%{box-shadow:0 0 0 10px rgba(143,240,192,0)}100%{box-shadow:0 0 0 0 rgba(143,240,192,0)}}
+@keyframes pop{35%{transform:scale(.94)}70%{transform:scale(1.03)}}
+@keyframes brinco{50%{transform:scale(1.35)}}
+@keyframes bump{40%{transform:translateY(-4px) scale(1.07)}}
+@keyframes desliza{from{opacity:0;transform:translateX(-16px)}}
+@keyframes salir{to{opacity:0;transform:translateX(40px)}}
+
+/* Aparecer al bajar */
+.rev{opacity:0;transform:translateY(30px) scale(.97)}
+.rev.ver{animation:revela .7s var(--rebote) forwards;animation-delay:var(--d,0s)}
+@keyframes revela{to{opacity:1;transform:none}}
+
+@media (max-width:900px){.productos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  .hero,.dos{grid-template-columns:1fr}
+  .cifras{grid-template-columns:repeat(2,1fr)}
+  .podio{grid-template-columns:1fr 1fr}.podio .lugar:first-child{grid-column:span 2}
+  .productos{grid-template-columns:repeat(2,1fr);gap:12px}
+  .rk{grid-template-columns:22px 44px 1fr;padding:12px 14px}.rk .der{grid-column:2/-1;text-align:left;display:flex;gap:10px;align-items:baseline}
+  .rk img,.rk .ph{width:44px;height:44px}
+  .ticket{padding:12px 14px;border-radius:22px}
+  .lineas{max-height:72px;margin-bottom:8px;padding-bottom:8px}
+  .cambio-fila{margin-bottom:8px;font-size:.82rem}.cambio-fila input{width:84px;padding:6px 8px}
+  .fila{display:grid;grid-template-columns:1fr auto;gap:8px}
+  .total span{font-size:1.6rem}
+  #limpiar{padding:10px 16px}
+  #agregarVenta{grid-column:1/-1;width:100%;padding:14px}
+  body.vendiendo footer{padding-bottom:300px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rev{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="cabecera">
-  <header>
-    <div class="top">
-      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo de El Rincón del Café: un frappé y unos hotcakes">
-        <circle cx="32" cy="32" r="31" fill="#BFE0CB"/>
-        <!-- vapor de los hotcakes -->
-        <g class="vapor" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round">
-          <path d="M42 24c-2-2 2-4 0-6"/>
-          <path d="M49 24c-2-2 2-4 0-6"/>
-        </g>
-        <!-- plato -->
-        <ellipse cx="44" cy="51" rx="15" ry="3.5" fill="#FFFDF8"/>
-        <!-- hotcakes -->
-        <rect x="31" y="43" width="26" height="7" rx="3.5" fill="#B9762F"/>
-        <rect x="31" y="43" width="26" height="3" rx="1.5" fill="#E2A045"/>
-        <rect x="32" y="36" width="24" height="7" rx="3.5" fill="#B9762F"/>
-        <rect x="32" y="36" width="24" height="3" rx="1.5" fill="#E2A045"/>
-        <rect x="33" y="29" width="22" height="7" rx="3.5" fill="#B9762F"/>
-        <rect x="33" y="29" width="22" height="3" rx="1.5" fill="#E8B060"/>
-        <!-- miel -->
-        <path d="M35 30h18c0 2-1 3-2 3s-1 4-2.5 4-1-3-2.5-3-1.5 6-3 6-1.5-6-3-6-1 2-2.5 2S35 32 35 30z" fill="#7A4B33"/>
-        <!-- mantequilla -->
-        <rect x="40" y="25.5" width="8" height="5" rx="1.5" fill="#FFE08A"/>
-        <!-- popote -->
-        <path d="M25 6 L21 24" stroke="#EE7A8C" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- vaso del frappé -->
-        <path d="M9 26 H31 L28.5 54 Q28.3 56 26.3 56 H13.7 Q11.7 56 11.5 54 Z" fill="#C89573"/>
-        <path d="M10.3 38 H29.7 L29.1 45 H10.9 Z" fill="#7A4B33"/>
-        <path d="M13 29 L14 52" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-        <!-- tapa y crema -->
-        <rect x="7.5" y="24" width="25" height="4" rx="2" fill="#FFFDF8"/>
-        <circle cx="13" cy="22" r="5" fill="#FFFDF8"/>
-        <circle cx="27" cy="22" r="5" fill="#FFFDF8"/>
-        <circle cx="20" cy="18.5" r="6.5" fill="#FFFDF8"/>
-        <path d="M14 21 q3 2 6 0 q3 -2 6 0" stroke="#E2A045" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        <!-- cereza -->
-        <circle cx="20" cy="11.5" r="3.2" fill="#EE7A8C"/>
-        <path d="M20 8.5 q1 -3 3.5 -3.5" stroke="#2B1810" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-      </svg>
-      <div class="marca">
-        <h1>El Rincón del Café</h1>
-        <p>Caja</p>
-      </div>
-      <div class="hoy">Hoy llevas<b id="hoyTotal">$0</b></div>
-    </div>
-    <nav role="tablist" aria-label="Secciones">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="31" fill="#F7D9B9"/>
+    <g class="vapor-logo" fill="none" stroke="#FFFBF4" stroke-width="2" stroke-linecap="round"><path d="M42 24c-2-2 2-4 0-6"/><path d="M49 24c-2-2 2-4 0-6"/></g>
+    <ellipse cx="44" cy="51" rx="15" ry="3.5" fill="#FFFBF4"/>
+    <rect x="31" y="43" width="26" height="7" rx="3.5" fill="#B8641B"/><rect x="31" y="43" width="26" height="3" rx="1.5" fill="#E8873A"/>
+    <rect x="32" y="36" width="24" height="7" rx="3.5" fill="#B8641B"/><rect x="32" y="36" width="24" height="3" rx="1.5" fill="#E8873A"/>
+    <rect x="33" y="29" width="22" height="7" rx="3.5" fill="#B8641B"/><rect x="33" y="29" width="22" height="3" rx="1.5" fill="#F0A35E"/>
+    <path d="M35 30h18c0 2-1 3-2 3s-1 4-2.5 4-1-3-2.5-3-1.5 6-3 6-1.5-6-3-6-1 2-2.5 2S35 32 35 30z" fill="#3B1F0B"/>
+    <rect x="40" y="25.5" width="8" height="5" rx="1.5" fill="#FFE08A"/>
+    <path d="M25 6 L21 24" stroke="#E8873A" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M9 26 H31 L28.5 54 Q28.3 56 26.3 56 H13.7 Q11.7 56 11.5 54 Z" fill="#C89573"/>
+    <path d="M10.3 38 H29.7 L29.1 45 H10.9 Z" fill="#3B1F0B"/>
+    <rect x="7.5" y="24" width="25" height="4" rx="2" fill="#FFFBF4"/>
+    <circle cx="13" cy="22" r="5" fill="#FFFBF4"/><circle cx="27" cy="22" r="5" fill="#FFFBF4"/><circle cx="20" cy="18.5" r="6.5" fill="#FFFBF4"/>
+    <circle cx="20" cy="11.5" r="3.2" fill="#B4231C"/>
+  </symbol>
+</svg>
+
+<div class="telon" id="telon" aria-hidden="true"><svg><use href="#logo"/></svg><span class="mano">abriendo la caja…</span><div class="carga"><i></i></div></div>
+
+<div class="anuncio" aria-hidden="true"><div id="anuncio"></div></div>
+
+<header id="cab">
+  <div class="contenedor nav">
+    <a class="marca" href="#" id="inicio"><svg role="img" aria-label="Logo de El Rincón del Café"><use href="#logo"/></svg><div><b>El Rincón del Café</b><small id="fecha">Cuenta de ventas</small></div></a>
+    <nav class="pestanas" role="tablist" aria-label="Secciones">
       <span class="pastilla" aria-hidden="true"></span>
-      <button role="tab" data-tab="vender" aria-selected="true">Vender</button>
-      <button role="tab" data-tab="resumen" aria-selected="false">Resumen</button>
-      <button role="tab" data-tab="ventas" aria-selected="false">Ventas</button>
+      <button role="tab" data-tab="panel" aria-selected="true">Resumen</button>
+      <button role="tab" data-tab="vender" aria-selected="false">+ Venta</button>
+      <button role="tab" data-tab="ventas" aria-selected="false">Historial</button>
     </nav>
-  </header>
-  <div class="toldo" aria-hidden="true"></div>
-</div>
+  </div>
+</header>
 
 <main>
-  <section id="vender">
-    <h2 class="titulo">Menú</h2>
-    <div class="grid" id="productos"></div>
+  <!-- ============ RESUMEN ============ -->
+  <section class="vista" id="panel">
+    <div class="contenedor">
+      <div class="hero">
+        <div>
+          <span class="mano">psst, ¿cómo vamos?</span>
+          <h1>Lo que llevamos <span class="resalta">vendido</span> hoy.</h1>
+          <p>Cada venta que agregas se suma aquí sola. Abajo ves qué productos se venden más.</p>
+          <div class="acciones"><button class="btn naranja" data-ir="vender"><span class="ico">＋</span> Agregar venta</button><button class="btn claro" data-ir="ventas">Ver historial</button></div>
+        </div>
+        <div class="caja-dinero">
+          <div class="etq"><i></i>Dinero de hoy</div>
+          <div class="grande num" id="hoyTotal">$0</div>
+          <div class="sub" id="hoySub">Aún no hay ventas hoy.</div>
+          <div class="taza-anim" aria-hidden="true"><span class="vapor"></span><span class="vapor"></span><span class="vapor"></span><span class="tz"></span></div>
+        </div>
+      </div>
+
+      <div class="cifras">
+        <div class="cifra rev"><small>Total de todo el proyecto</small><b class="num" id="gTotal">$0</b></div>
+        <div class="cifra rev" style="--d:.06s"><small>Ventas de hoy</small><b class="num" id="rVentas">0</b></div>
+        <div class="cifra rev" style="--d:.12s"><small>Productos vendidos hoy</small><b class="num" id="rPiezas">0</b></div>
+        <div class="cifra estrella rev" style="--d:.18s"><small>⭐ El más vendido hoy</small><b id="rEstrella">—</b></div>
+      </div>
+
+      <div class="notas-dia rev" id="notasDia"><span class="mano">dato del día:</span><div class="txt" id="notaTxt"><span>Agrega tu primera venta para ver datos.</span></div><div class="barra"><i id="notaBarra"></i></div></div>
+    </div>
+
+    <div class="cinta-prod" aria-hidden="true"><div id="cintaProd"></div></div>
+
+    <div class="contenedor">
+      <div class="cab">
+        <div><span class="mano">el top de la cafetería</span><h2>Lo que más se vende</h2></div>
+        <div class="seg" role="group" aria-label="Periodo"><button data-alcance="todo" aria-pressed="true">Todo el proyecto</button><button data-alcance="hoy" aria-pressed="false">Hoy</button></div>
+      </div>
+      <div class="podio" id="podio"></div>
+      <div class="ranking" id="ranking"></div>
+      <div class="dos">
+        <div class="tarjeta rev"><span class="mano">de dónde sale el dinero</span><h3>Reparto <span id="repAlc" style="font-family:'Nunito';font-size:.9rem;color:var(--muted)"></span></h3><div class="barra100" id="barra100"></div><div class="leyenda" id="leyenda"></div></div>
+        <div class="tarjeta rev" style="--d:.1s"><span class="mano">¿a qué hora se vende más?</span><h3>Ventas por hora (hoy)</h3><div id="horasWrap"></div></div>
+      </div>
+    </div>
   </section>
 
-  <section id="resumen" hidden>
-    <div class="dia">
-      <label for="dia">Día</label>
-      <select id="dia"></select>
-    </div>
-    <div class="tarjetas cuatro">
-      <div class="tarjeta destacada"><div class="k">Dinero que entró</div><div class="v" id="rTotal">$0</div></div>
-      <div class="tarjeta"><div class="k">Ventas</div><div class="v" id="rVentas">0</div></div>
-      <div class="tarjeta"><div class="k">Productos vendidos</div><div class="v" id="rPiezas">0</div></div>
-      <div class="tarjeta"><div class="k">Promedio por venta</div><div class="v" id="rProm">$0</div></div>
-    </div>
-    <h2 class="titulo">Por producto</h2>
-    <div class="tabla" id="rTabla"></div>
-    <h2 class="titulo">Todo el proyecto</h2>
-    <div class="tarjetas">
-      <div class="tarjeta"><div class="k">Total acumulado</div><div class="v" id="gTotal">$0</div></div>
-      <div class="tarjeta"><div class="k">Días con ventas</div><div class="v" id="gDias">0</div></div>
-    </div>
-    <div class="acciones">
-      <button class="btn sec" id="exportar">Descargar Excel (CSV)</button>
-      <button class="btn peligro" id="borrarTodo">Borrar todo</button>
+  <!-- ============ AGREGAR VENTA ============ -->
+  <section class="vista" id="vender" hidden>
+    <div class="contenedor">
+      <div class="cab"><div><span class="mano">toca lo que se llevó</span><h2>Agregar venta</h2></div><p style="color:var(--muted);font-weight:700;max-width:340px">Toca cada producto las veces que lo compraron y luego presiona <b>Agregar venta</b>.</p></div>
+      <div class="productos" id="productos"></div>
     </div>
   </section>
 
-  <section id="ventas" hidden>
-    <h2 class="titulo">Ventas</h2>
-    <div id="lista"></div>
+  <!-- ============ HISTORIAL ============ -->
+  <section class="vista" id="ventas" hidden>
+    <div class="contenedor">
+      <div class="cab"><div><span class="mano">todo lo que hemos vendido</span><h2>Historial</h2></div><p id="cuantas" style="font-weight:800"></p></div>
+      <div class="lista" id="lista"></div>
+      <div class="acciones-fin"><button class="btn peligro" id="borrarTodo">Borrar todo</button></div>
+    </div>
   </section>
 </main>
 
-<div class="barra" id="barra">
+<footer><div class="contenedor"><span>El Rincón del Café · proyecto escolar · las ventas se guardan en este dispositivo</span><span>Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></div></footer>
+
+<div class="ticket-bar" id="ticketBar" hidden>
   <div class="ticket">
     <div class="lineas" id="lineas"></div>
+    <div class="cambio-fila"><label for="pago">¿Con cuánto pagó? (opcional)</label><input type="number" id="pago" inputmode="numeric" min="0" placeholder="$"><span class="res" id="cambio"></span></div>
     <div class="fila">
-      <div class="total"><small>Total del pedido</small><span id="total">$0</span></div>
-      <button class="btn sec" id="limpiar">Borrar</button>
-      <button class="btn" id="cobrar">Cobrar</button>
+      <div class="total"><small>Total de esta venta</small><span class="num" id="total">$0</span></div>
+      <button class="btn claro" id="limpiar">Borrar</button>
+      <button class="btn naranja" id="agregarVenta"><span class="ico">✓</span> Agregar venta</button>
     </div>
   </div>
 </div>
 
-<dialog id="dlg">
-  <h3>Total a cobrar</h3>
-  <div class="grande" id="dTotal">$0</div>
-  <label for="pago" style="font-weight:800">¿Con cuánto paga?</label>
-  <div class="billetes" id="billetes"></div>
-  <input type="number" id="pago" inputmode="numeric" min="0" placeholder="Monto recibido">
-  <div class="cambio" id="cambio"></div>
-  <div class="fila">
-    <button class="btn sec" id="cancelar" style="flex:1">Cancelar</button>
-    <button class="btn" id="confirmar" style="flex:2">Registrar venta</button>
-  </div>
-</dialog>
-
-<div class="toast" id="toast" role="status"><i>✓</i><span>Venta registrada</span></div>
+<div class="aviso" id="aviso" role="status"><i>✓</i><span>Venta agregada</span></div>
+<div class="tip" id="tip" role="tooltip"></div>
 
 <script>
-const PRODUCTOS = [
-  { id: "waffle",    nombre: "Waffles",       precio: 30, emo: "🧇", tinte: "#F7DFB5" },
-  { id: "frappe",    nombre: "Frappés",       precio: 35, emo: "🥤", tinte: "#E9D3C3" },
-  { id: "hotcakes",  nombre: "Mini hotcakes", precio: 25, emo: "🥞", tinte: "#FBE3C4" },
-  { id: "papas",     nombre: "Papas",         precio: 20, emo: "🍟", tinte: "#FCE7A8" },
-  { id: "palomitas", nombre: "Palomitas",     precio: 20, emo: "🍿", tinte: "#FAD3D9" },
-  { id: "agua",      nombre: "Aguas",         precio: 8,  emo: "💧", tinte: "#D4ECF2" },
-  { id: "coca",      nombre: "Cocas",         precio: 25, emo: "🥫", tinte: "#F6CFCB" },
+const FOTO=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const PRODUCTOS=[
+  {id:"waffle",   nombre:"Waffles",      precio:30,c:"#C33E91",emo:"🧇",foto:"1562376552-0d160a2f238d"},
+  {id:"frappe",   nombre:"Frappés",      precio:35,c:"#B8641B",emo:"🥤",foto:"1719953107038-da34352e407e"},
+  {id:"hotcakes", nombre:"Mini hotcakes",precio:25,c:"#0E8F88",emo:"🥞",foto:"1692742250347-f3057b93d414"},
+  {id:"papas",    nombre:"Papas",        precio:20,c:"#4A27D8",emo:"🍟",foto:"1518013431117-eb1465fa5752"},
+  {id:"palomitas",nombre:"Palomitas",    precio:20,c:"#2FB57A",emo:"🍿",foto:"1691480213129-106b2c7d1ee8"},
+  {id:"agua",     nombre:"Aguas",        precio:8, c:"#1054DE",emo:"💧",foto:"1616118132534-381148898bb4"},
+  {id:"coca",     nombre:"Cocas",        precio:25,c:"#B4231C",emo:"🥫",foto:"1629654613528-5d0a2e4166de"}
 ];
-const KEY = "cafeteria-ventas-v1";
-const $ = s => document.querySelector(s);
-const peso = n => "$" + n.toLocaleString("es-MX");
-const diaDe = ts => { const d = new Date(ts); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
-const hoy = () => diaDe(Date.now());
-const nombreDia = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d).toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" }); };
-const prod = id => PRODUCTOS.find(p => p.id === id);
-const reanimar = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const KEY="cafeteria-ventas-v1"; // misma clave de antes: las ventas guardadas se conservan
+const MOV=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const peso=n=>"$"+n.toLocaleString("es-MX");
+const diaDe=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const hoy=()=>diaDe(Date.now());
+const nombreDia=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})};
+const prod=id=>PRODUCTOS.find(p=>p.id===id);
+const reanimar=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)};
+const plural=(n,s,p)=>n+" "+(n===1?s:p);
+const miniFoto=p=>p?`<img src="${FOTO(p.foto,120)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.emo}'))">`:"☕";
+const hora=ts=>new Date(ts).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
 
-let ventas = [];
-try { ventas = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { ventas = []; }
-const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(ventas)); } catch (e) {} };
+// Contador animado (con respaldo si el navegador congela requestAnimationFrame)
+function contar(el,valor,dinero){const desde=Number(el.dataset.v||0),fmt=n=>dinero?peso(n):String(n);el.dataset.v=valor;
+  if(!MOV||desde===valor){el.textContent=fmt(valor);return}
+  const t0=performance.now(),dur=900;const paso=t=>{if(el.dataset.v!=valor)return;const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(desde+(valor-desde)*e));if(k<1)requestAnimationFrame(paso)};
+  requestAnimationFrame(paso);setTimeout(()=>{if(el.dataset.v==valor)el.textContent=fmt(valor)},dur+80)}
 
-let pedido = {};
-let ultimo = null;
-let ventaNueva = null;
-const totalPedido = () => Object.entries(pedido).reduce((s, [id, c]) => s + prod(id).precio * c, 0);
+let ventas=[];
+try{ventas=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){ventas=[]}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(ventas))}catch(e){}};
+let pedido={},ultimo=null,ventaNueva=null,alcance="todo";
+const totalPedido=()=>Object.entries(pedido).reduce((s,[id,c])=>s+prod(id).precio*c,0);
 
-// Menú (se dibuja una sola vez)
-$("#productos").innerHTML = PRODUCTOS.map((p, i) => `
-  <button class="prod entrada" data-id="${p.id}" style="--i:${i};--tinte:${p.tinte}" aria-label="Agregar ${p.nombre}, ${peso(p.precio)}">
-    <span class="cant" aria-hidden="true"></span>
-    <div class="plato" aria-hidden="true">${p.emo}</div>
-    <div class="nom">${p.nombre}</div>
-    <div class="pre">${peso(p.precio)}</div>
-  </button>`).join("");
-// quita la animación de entrada para que no se repita
-document.querySelectorAll(".prod").forEach(b => b.addEventListener("animationend", () => b.classList.remove("entrada"), { once: true }));
+$("#fecha").textContent="Cuenta de ventas · "+nombreDia(hoy());
 
-function pintarPedido(cambioEn) {
-  document.querySelectorAll(".prod").forEach(b => {
-    const c = pedido[b.dataset.id] || 0, badge = b.querySelector(".cant");
-    if (c) badge.textContent = c;
-    badge.classList.toggle("on", c > 0);
-    if (c && b.dataset.id === cambioEn) reanimar(badge, "brinco");
-  });
-  const items = Object.entries(pedido);
-  $("#lineas").innerHTML = items.length ? items.map(([id, c]) => `
-    <div class="linea${id === ultimo ? " nueva" : ""}">
-      <span>${prod(id).emo} ${c} × ${prod(id).nombre}</span>
-      <span class="sub">${peso(prod(id).precio * c)}</span>
-      <button class="mini" data-menos="${id}" aria-label="Quitar un ${prod(id).nombre}">−</button>
-      <button class="mini" data-mas="${id}" aria-label="Agregar un ${prod(id).nombre}">+</button>
-    </div>`).join("") : `<div class="vacio-ticket">Toca un producto del menú para empezar el pedido.</div>`;
-  ultimo = null;
-  const t = $("#total"), nuevo = peso(totalPedido());
-  if (t.textContent !== nuevo) { t.textContent = nuevo; reanimar(t, "bump"); }
-  $("#cobrar").disabled = $("#limpiar").disabled = !items.length;
+// Cintas que se mueven solas
+const precios=PRODUCTOS.map(p=>`<span>${p.emo} ${p.nombre} ${peso(p.precio)}</span>`).join("");
+$("#anuncio").innerHTML=(precios+precios);
+$("#cintaProd").innerHTML=(PRODUCTOS.map(p=>`<span>${p.nombre}</span>`).join("")).repeat(2);
+
+// Aparecer al bajar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");io.unobserve(e.target)}}),{threshold:.15});
+$$(".rev").forEach(el=>io.observe(el));
+
+// ================= RESUMEN =================
+function porProducto(vs){const r={};PRODUCTOS.forEach(p=>r[p.id]={p,cant:0,dinero:0});
+  vs.forEach(v=>v.items.forEach(i=>{if(r[i.id]){r[i.id].cant+=i.cantidad;r[i.id].dinero+=i.precio*i.cantidad}}));
+  return Object.values(r).sort((a,b)=>b.cant-a.cant||b.dinero-a.dinero)}
+let notas=["Agrega tu primera venta para ver datos."];
+function pintarPanel(){
+  const vsHoy=ventas.filter(v=>diaDe(v.ts)===hoy());
+  const tHoy=vsHoy.reduce((s,v)=>s+v.total,0),tTodo=ventas.reduce((s,v)=>s+v.total,0);
+  const filasHoy=porProducto(vsHoy),piezasHoy=filasHoy.reduce((s,f)=>s+f.cant,0);
+  contar($("#hoyTotal"),tHoy,true);
+  $("#hoySub").innerHTML=vsHoy.length?`<b>${plural(vsHoy.length,"venta","ventas")}</b> · ${plural(piezasHoy,"producto","productos")} · la última a las ${hora(Math.max(...vsHoy.map(v=>v.ts)))}`:"Aún no hay ventas hoy. Toca “Agregar venta” para empezar.";
+  contar($("#gTotal"),tTodo,true);contar($("#rVentas"),vsHoy.length);contar($("#rPiezas"),piezasHoy);
+  $("#rEstrella").innerHTML=filasHoy[0].cant?`<span class="mk" style="background:${filasHoy[0].p.c}"></span>${filasHoy[0].p.nombre}`:"—";
+
+  // Podio y ranking
+  const filas=porProducto(alcance==="hoy"?vsHoy:ventas),totalPiezas=filas.reduce((s,f)=>s+f.cant,0),totalDinero=filas.reduce((s,f)=>s+f.dinero,0),max=Math.max(1,filas[0].cant);
+  $("#podio").innerHTML=filas.slice(0,3).map((f,i)=>f.cant?`<div class="lugar rev ver" style="--c:${f.p.c};--d:${i*.08}s"><img src="${FOTO(f.p.foto,i?600:900)}" alt="" onerror="this.remove()"><span class="pos">${i+1}</span><div class="txt"><div class="n">${f.p.nombre}</div><div class="m">${plural(f.cant,"pieza","piezas")} · ${peso(f.dinero)}</div></div><span class="franja"></span></div>`:`<div class="lugar libre">lugar ${i+1} libre</div>`).join("");
+  $("#ranking").innerHTML=totalPiezas?filas.map((f,i)=>{const pct=totalDinero?Math.round(f.dinero/totalDinero*100):0;
+    return `<div class="rk" style="--c:${f.p.c}" data-tip="${f.p.nombre}: ${plural(f.cant,"pieza","piezas")} · ${peso(f.dinero)} · ${pct}% del dinero"><span class="i">${i+1}</span>${miniFoto(f.p)}<div><div class="nom"><span>${f.p.nombre}</span><small class="num">${plural(f.cant,"pieza","piezas")}</small></div><div class="pista"><i data-w="${f.cant/max*100}"></i></div></div><div class="der num"><b>${peso(f.dinero)}</b><span>${pct}% del dinero</span></div></div>`}).join(""):`<div class="sin-datos">todavía no hay ventas${alcance==="hoy"?" hoy":""}… ¡agrega la primera!</div>`;
+
+  // Reparto
+  const conDinero=PRODUCTOS.map(p=>filas.find(f=>f.p.id===p.id)).filter(f=>f.dinero>0);
+  $("#repAlc").textContent="· "+(alcance==="hoy"?"hoy":"todo el proyecto");
+  $("#barra100").innerHTML=conDinero.length?conDinero.map(f=>`<i style="--c:${f.p.c}" data-w="${f.dinero/totalDinero*100}" data-tip="${f.p.nombre}: ${peso(f.dinero)} · ${Math.round(f.dinero/totalDinero*100)}%"></i>`).join(""):`<i style="--c:var(--durazno);flex-basis:100%"></i>`;
+  $("#leyenda").innerHTML=conDinero.map(f=>`<span style="--c:${f.p.c}">${f.p.nombre} <b class="num">${Math.round(f.dinero/totalDinero*100)}%</b></span>`).join("")||`<span style="--c:var(--durazno)">Sin ventas todavía</span>`;
+
+  // Ventas por hora (hoy)
+  const porHora={};vsHoy.forEach(v=>{const h=new Date(v.ts).getHours();porHora[h]=(porHora[h]||0)+v.total});
+  const hs=Object.keys(porHora).map(Number);
+  if(hs.length){const hasta=Math.min(23,Math.max(...hs,Math.min(...hs)+3)),desde=Math.max(0,Math.min(Math.min(...hs),hasta-3)),maxH=Math.max(...Object.values(porHora)),rango=[];for(let h=desde;h<=hasta;h++)rango.push(h);
+    $("#horasWrap").innerHTML=`<div class="horas">${rango.map(h=>`<div class="col${porHora[h]===maxH?" top":""}"><b>${porHora[h]?peso(porHora[h]):""}</b><i data-h="${(porHora[h]||0)/maxH*100}"></i></div>`).join("")}</div><div class="horas-et">${rango.map(h=>`<span>${h}:00</span>`).join("")}</div>`}
+  else $("#horasWrap").innerHTML=`<div class="sin-datos">cuando vendan hoy, aquí verás las horas fuertes</div>`;
+
+  const anchos=()=>{$$(".rk .pista i").forEach(i=>i.style.width=i.dataset.w+"%");$$("#barra100 i[data-w]").forEach(i=>i.style.flexBasis=`calc(${i.dataset.w}% - 3px)`);$$(".horas .col i").forEach(i=>i.style.height=Math.max(4,i.dataset.h)+"%")};
+  requestAnimationFrame(()=>requestAnimationFrame(anchos));setTimeout(anchos,80);
+
+  // Datos del día (cambian solos)
+  notas=[];
+  if(vsHoy.length){
+    notas.push(`Hoy llevamos ${peso(tHoy)} en ${plural(vsHoy.length,"venta","ventas")}.`);
+    notas.push(`Cada cliente gasta en promedio ${peso(Math.round(tHoy/vsHoy.length))}.`);
+    if(filasHoy[0].cant)notas.push(`${filasHoy[0].p.nombre} va ganando hoy con ${plural(filasHoy[0].cant,"pieza","piezas")}.`);
+    const flojo=filasHoy.filter(f=>f.cant===0);if(flojo.length)notas.push(`Todavía no se vende: ${flojo.map(f=>f.p.nombre).join(", ")}.`);
+    if(hs.length){const hTop=hs.sort((a,b)=>porHora[b]-porHora[a])[0];notas.push(`La hora más fuerte de hoy fue a las ${hTop}:00.`)}
+  }
+  if(ventas.length)notas.push(`En todo el proyecto llevamos ${peso(tTodo)}.`);
+  if(!notas.length)notas.push("Agrega tu primera venta para ver datos.");
+  notaI=Math.min(notaI,notas.length-1);$("#notaTxt").innerHTML=`<span>${notas[notaI]}</span>`;
 }
-function cambiar(id, d) {
-  if (!pedido[id] && d > 0) ultimo = id;
-  pedido[id] = Math.max(0, (pedido[id] || 0) + d);
-  if (!pedido[id]) delete pedido[id];
-  pintarPedido(id);
-}
+let notaI=0,notaT=0,notaUlt=performance.now();
+function sigNota(){notaI=(notaI+1)%notas.length;const t=$("#notaTxt"),v=t.querySelector("span");v.classList.add("fuera");setTimeout(()=>{t.innerHTML=`<span class="fuera">${notas[notaI]}</span>`;requestAnimationFrame(()=>requestAnimationFrame(()=>t.querySelector("span").classList.remove("fuera")))},350);notaT=0}
+$("#notasDia").addEventListener("click",sigNota);
+(function notaAnim(t){const dt=Math.min(100,t-notaUlt);notaUlt=t;if(MOV&&notas.length>1&&!$("#panel").hidden){notaT+=dt;if(notaT>=4500)sigNota()}$("#notaBarra").style.transform=`scaleX(${notas.length>1?Math.min(notaT/4500,1):0})`;requestAnimationFrame(notaAnim)})(notaUlt);
 
-$("#productos").addEventListener("click", e => {
-  const b = e.target.closest(".prod"); if (!b) return;
-  b.classList.remove("entrada"); reanimar(b, "pop");
-  cambiar(b.dataset.id, 1);
-});
-$("#lineas").addEventListener("click", e => {
-  const m = e.target.closest("[data-menos],[data-mas]"); if (!m) return;
-  cambiar(m.dataset.menos || m.dataset.mas, m.dataset.menos ? -1 : 1);
-});
-$("#limpiar").onclick = () => { pedido = {}; pintarPedido(); };
+$$(".seg button").forEach(b=>b.onclick=()=>{alcance=b.dataset.alcance;$$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));pintarPanel()});
+const tip=$("#tip");
+["#ranking","#barra100"].forEach(s=>{$(s).addEventListener("mousemove",e=>{const r=e.target.closest("[data-tip]");if(!r){tip.classList.remove("on");return}tip.textContent=r.dataset.tip;tip.style.left=e.clientX+"px";tip.style.top=e.clientY+"px";tip.classList.add("on")});$(s).addEventListener("mouseleave",()=>tip.classList.remove("on"))});
 
-// Cobro
-const dlg = $("#dlg");
-function calcCambio() {
-  const t = totalPedido(), v = $("#pago").value, p = Number(v), el = $("#cambio");
-  document.querySelectorAll("#billetes button").forEach(b => b.classList.toggle("elegido", v !== "" && Number(b.dataset.b) === p));
-  if (v === "") { el.textContent = ""; el.className = "cambio"; return; }
-  el.textContent = p < t ? "Faltan " + peso(t - p) : "Cambio: " + peso(p - t);
-  el.className = "cambio " + (p < t ? "mal" : "ok");
-  reanimar(el, "bump");
-}
-$("#cobrar").onclick = () => {
-  const t = totalPedido();
-  $("#dTotal").textContent = peso(t);
-  const ops = [...new Set([t, 50, 100, 200, 500].filter(x => x >= t))].slice(0, 4);
-  $("#billetes").innerHTML = ops.map(x => `<button class="btn sec" data-b="${x}">${x === t ? "Exacto" : peso(x)}</button>`).join("");
-  $("#pago").value = "";
-  calcCambio();
-  dlg.showModal();
-};
-$("#billetes").addEventListener("click", e => { if (e.target.dataset.b) { $("#pago").value = e.target.dataset.b; calcCambio(); } });
-$("#pago").addEventListener("input", calcCambio);
-$("#cancelar").onclick = () => dlg.close();
-$("#confirmar").onclick = () => {
-  const t = totalPedido(), v = $("#pago").value;
-  if (v !== "" && Number(v) < t) { $("#pago").focus(); reanimar($("#cambio"), "bump"); return; }
-  const venta = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    ts: Date.now(),
-    items: Object.entries(pedido).map(([id, c]) => ({ id, nombre: prod(id).nombre, precio: prod(id).precio, cantidad: c })),
-    total: t,
-  };
-  ventas.push(venta);
-  ventaNueva = venta.id;
-  guardar();
-  pedido = {};
-  dlg.close();
-  pintarPedido();
-  pintarTodo();
-  const tt = $("#toast"); tt.classList.add("on"); setTimeout(() => tt.classList.remove("on"), 1600);
-};
+// ================= AGREGAR VENTA =================
+$("#productos").innerHTML=PRODUCTOS.map((p,i)=>`<button class="prod entrada" data-id="${p.id}" style="--i:${i};--c:${p.c}" aria-label="Agregar ${p.nombre}, ${peso(p.precio)}"><span class="cant" aria-hidden="true"></span><div class="foto"><img src="${FOTO(p.foto,520)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('sin')"><span class="emo" aria-hidden="true">${p.emo}</span></div><span class="nom">${p.nombre}</span><span class="pie"><span class="pre">${peso(p.precio)}</span><span class="mas" aria-hidden="true">+</span></span></button>`).join("");
+$$(".prod").forEach(b=>{b.addEventListener("animationend",e=>{if(e.target===b)b.classList.remove("entrada")});
+  if(matchMedia("(hover:hover)").matches&&MOV){b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-6px)`});b.addEventListener("mouseleave",()=>b.style.transform="")}});
 
-// Resumen
-function dias() { return [...new Set(ventas.map(v => diaDe(v.ts)).concat(hoy()))].sort().reverse(); }
-function pintarResumen() {
-  const sel = $("#dia"), actual = sel.value || hoy(), ds = dias();
-  sel.innerHTML = ds.map(d => `<option value="${d}">${d === hoy() ? "Hoy" : nombreDia(d)}</option>`).join("");
-  sel.value = ds.includes(actual) ? actual : hoy();
-  const vs = ventas.filter(v => diaDe(v.ts) === sel.value);
-  const total = vs.reduce((s, v) => s + v.total, 0);
-  const porProd = {};
-  vs.forEach(v => v.items.forEach(i => {
-    porProd[i.id] = porProd[i.id] || { cant: 0, dinero: 0 };
-    porProd[i.id].cant += i.cantidad; porProd[i.id].dinero += i.precio * i.cantidad;
-  }));
-  const piezas = Object.values(porProd).reduce((s, x) => s + x.cant, 0);
-  $("#rTotal").textContent = peso(total);
-  $("#rVentas").textContent = vs.length;
-  $("#rPiezas").textContent = piezas;
-  $("#rProm").textContent = peso(vs.length ? Math.round(total / vs.length) : 0);
-  const max = Math.max(1, ...Object.values(porProd).map(x => x.dinero));
-  const filas = PRODUCTOS.map(p => ({ p, ...(porProd[p.id] || { cant: 0, dinero: 0 }) })).sort((a, b) => b.dinero - a.dinero);
-  $("#rTabla").innerHTML = `<div class="tr head"><span>Producto</span><span class="n">Vend.</span><span class="n">Dinero</span></div>` +
-    filas.map(f => `<div class="tr"><span>${f.p.emo} ${f.p.nombre}<div class="barrita"><i data-w="${f.dinero / max * 100}"></i></div></span><span class="n">${f.cant}</span><span class="n">${peso(f.dinero)}</span></div>`).join("");
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".barrita i").forEach(i => i.style.width = i.dataset.w + "%")));
-  $("#gTotal").textContent = peso(ventas.reduce((s, v) => s + v.total, 0));
-  $("#gDias").textContent = new Set(ventas.map(v => diaDe(v.ts))).size;
-}
-$("#dia").onchange = pintarResumen;
+function pintarPedido(cambioEn){
+  $$(".prod").forEach(b=>{const c=pedido[b.dataset.id]||0,badge=b.querySelector(".cant");if(c)badge.textContent=c;badge.classList.toggle("on",c>0);b.classList.toggle("con",c>0);if(c&&b.dataset.id===cambioEn)reanimar(badge,"brinco")});
+  const items=Object.entries(pedido);
+  $("#lineas").innerHTML=items.length?items.map(([id,c])=>`<div class="linea${id===ultimo?" nueva":""}">${miniFoto(prod(id))}<span class="txt">${c} × ${prod(id).nombre}</span><span class="num">${peso(prod(id).precio*c)}</span><button class="mini" data-menos="${id}" aria-label="Quitar un ${prod(id).nombre}">−</button><button class="mini" data-mas="${id}" aria-label="Agregar un ${prod(id).nombre}">+</button></div>`).join(""):`<div class="vacio-t">toca un producto para empezar…</div>`;
+  ultimo=null;const t=$("#total"),nuevo=totalPedido();if(Number(t.dataset.v||0)!==nuevo){contar(t,nuevo,true);reanimar(t,"bump")}
+  $("#agregarVenta").disabled=$("#limpiar").disabled=!items.length;calcCambio()}
+function cambiar(id,d){if(!pedido[id]&&d>0)ultimo=id;pedido[id]=Math.max(0,(pedido[id]||0)+d);if(!pedido[id])delete pedido[id];pintarPedido(id)}
+$("#productos").addEventListener("click",e=>{const b=e.target.closest(".prod");if(!b)return;b.classList.remove("entrada");reanimar(b,"pop");cambiar(b.dataset.id,1)});
+$("#lineas").addEventListener("click",e=>{const m=e.target.closest("[data-menos],[data-mas]");if(!m)return;cambiar(m.dataset.menos||m.dataset.mas,m.dataset.menos?-1:1)});
+$("#limpiar").onclick=()=>{pedido={};$("#pago").value="";pintarPedido()};
+function calcCambio(){const t=totalPedido(),v=$("#pago").value,p=Number(v),el=$("#cambio");if(v===""||!t){el.textContent="";el.className="res";return}
+  el.textContent=p<t?"Faltan "+peso(t-p):"Cambio: "+peso(p-t);el.className="res "+(p<t?"mal":"ok")}
+$("#pago").addEventListener("input",calcCambio);
 
-// Lista de ventas
-function pintarVentas() {
-  const vs = [...ventas].sort((a, b) => b.ts - a.ts);
-  $("#lista").innerHTML = vs.length ? vs.map(v => `
-    <div class="venta${v.id === ventaNueva ? " nueva" : ""}" data-id="${v.id}">
-      <div class="taza" aria-hidden="true">${prod(v.items[0].id)?.emo || "☕"}</div>
-      <div class="info">
-        <div class="hora">${diaDe(v.ts) === hoy() ? "Hoy" : nombreDia(diaDe(v.ts))}, ${new Date(v.ts).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}</div>
-        <div class="det">${v.items.map(i => i.cantidad + " " + i.nombre).join(", ")}</div>
-      </div>
-      <div class="monto">${peso(v.total)}</div>
-      <button class="mini" data-borrar="${v.id}" aria-label="Borrar venta" title="Borrar venta">✕</button>
-    </div>`).join("") : `<div class="vacio"><span class="grande-emo">☕</span>Aún no hay ventas. Registra la primera desde Vender.</div>`;
-  ventaNueva = null;
-}
-$("#lista").addEventListener("click", e => {
-  const b = e.target.closest("[data-borrar]"); if (!b) return;
-  if (!confirm("¿Borrar esta venta? Úsalo si se registró por error.")) return;
-  const fila = b.closest(".venta");
-  fila.classList.add("sale");
-  setTimeout(() => { ventas = ventas.filter(v => v.id !== b.dataset.borrar); guardar(); pintarTodo(); }, 280);
-});
+$("#agregarVenta").onclick=()=>{
+  const t=totalPedido();if(!t)return;
+  const venta={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),items:Object.entries(pedido).map(([id,c])=>({id,nombre:prod(id).nombre,precio:prod(id).precio,cantidad:c})),total:t};
+  ventas.push(venta);ventaNueva=venta.id;guardar();confeti($("#agregarVenta"),venta.items);
+  pedido={};$("#pago").value="";pintarPedido();pintarTodo();
+  const a=$("#aviso");a.querySelector("span").textContent="Venta agregada · +"+peso(t);a.classList.add("on");clearTimeout(a.t);a.t=setTimeout(()=>a.classList.remove("on"),1900)};
 
-$("#exportar").onclick = () => {
-  const filas = [["Fecha", "Hora", "Producto", "Cantidad", "Precio", "Subtotal", "Venta"]];
-  ventas.forEach(v => v.items.forEach(i => filas.push([diaDe(v.ts), new Date(v.ts).toLocaleTimeString("es-MX"), i.nombre, i.cantidad, i.precio, i.precio * i.cantidad, v.id])));
-  const csv = "﻿" + filas.map(f => f.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-  a.download = "ventas-rincon-del-cafe-" + hoy() + ".csv";
-  a.click();
-};
-$("#borrarTodo").onclick = () => {
-  if (confirm("¿Borrar TODAS las ventas? Esto no se puede deshacer.") && confirm("¿Seguro? Descarga el Excel antes si lo necesitas.")) { ventas = []; guardar(); pintarTodo(); }
-};
+// Confeti de colores de los productos al agregar una venta
+function confeti(origen,items){if(!MOV)return;const r=origen.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top;const cols=items.map(i=>prod(i.id).c);
+  for(let k=0;k<26;k++){const s=document.createElement("i");s.className="chispa";s.style.setProperty("--c",cols[k%cols.length]);s.style.left=cx+"px";s.style.top=cy+"px";document.body.append(s);
+    const ang=Math.random()*Math.PI-Math.PI,dist=80+Math.random()*160;
+    s.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist-40}px) rotate(${Math.random()*540}deg) scale(.6)`,opacity:0}],{duration:900+Math.random()*400,easing:"cubic-bezier(.2,.7,.2,1)"}).onfinish=()=>s.remove()}}
 
-// Pestañas con pastilla deslizante
-const pastilla = $("nav .pastilla");
-function moverPastilla(b) { pastilla.style.width = b.offsetWidth + "px"; pastilla.style.transform = `translateX(${b.offsetLeft - 4}px)`; }
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
-  document.querySelectorAll("main section").forEach(s => {
-    s.hidden = s.id !== b.dataset.tab;
-    if (!s.hidden) reanimar(s, "entra");
-  });
-  $("#barra").hidden = b.dataset.tab !== "vender";
-  moverPastilla(b);
-  if (b.dataset.tab === "resumen") pintarResumen();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-addEventListener("resize", () => moverPastilla($('nav button[aria-selected="true"]')));
-moverPastilla($('nav button[aria-selected="true"]'));
-document.fonts && document.fonts.ready.then(() => moverPastilla($('nav button[aria-selected="true"]')));
+// ================= HISTORIAL =================
+function pintarVentas(){const vs=[...ventas].sort((a,b)=>b.ts-a.ts);
+  $("#cuantas").textContent=vs.length?plural(vs.length,"venta","ventas")+" · "+peso(vs.reduce((s,v)=>s+v.total,0)):"";
+  let html="",diaAct="";
+  vs.forEach(v=>{const d=diaDe(v.ts);if(d!==diaAct){diaAct=d;const tot=vs.filter(x=>diaDe(x.ts)===d).reduce((s,x)=>s+x.total,0);html+=`<div class="dia"><span>${d===hoy()?"Hoy":nombreDia(d)}</span><span class="num">${peso(tot)}</span></div>`}
+    html+=`<div class="venta${v.id===ventaNueva?" nueva":""}" data-id="${v.id}"><div class="ft" style="--c:${prod(v.items[0].id)?.c||"transparent"}">${miniFoto(prod(v.items[0].id))}</div><div class="info"><div class="hora">${hora(v.ts)}</div><div class="det">${v.items.map(i=>i.cantidad+" "+i.nombre).join(", ")}</div></div><div class="monto num">${peso(v.total)}</div><button class="mini" data-borrar="${v.id}" aria-label="Borrar venta" title="Borrar venta">✕</button></div>`});
+  $("#lista").innerHTML=html||`<div class="sin-datos">aún no hay ventas… ¡a vender!</div>`;ventaNueva=null}
+$("#lista").addEventListener("click",e=>{const b=e.target.closest("[data-borrar]");if(!b)return;if(!confirm("¿Borrar esta venta? Úsalo si se agregó por error."))return;
+  b.closest(".venta").classList.add("sale");setTimeout(()=>{ventas=ventas.filter(v=>v.id!==b.dataset.borrar);guardar();pintarTodo()},280)});
+$("#borrarTodo").onclick=()=>{if(confirm("¿Borrar TODAS las ventas? Esto no se puede deshacer.")&&confirm("¿Seguro? Se borrarán todas las ventas guardadas.")){ventas=[];guardar();pintarTodo()}};
 
-function pintarTodo() {
-  $("#hoyTotal").textContent = peso(ventas.filter(v => diaDe(v.ts) === hoy()).reduce((s, v) => s + v.total, 0));
-  pintarResumen();
-  pintarVentas();
-}
-pintarPedido();
-pintarTodo();
+// ================= PESTAÑAS =================
+const pastilla=$(".pestanas .pastilla");
+function moverPastilla(b){pastilla.style.width=b.offsetWidth+"px";pastilla.style.transform=`translateX(${b.offsetLeft-5}px)`}
+function ir(tab){const b=$(`.pestanas button[data-tab="${tab}"]`);
+  $$(".pestanas button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  $$("main .vista").forEach(s=>{s.hidden=s.id!==tab;if(!s.hidden)reanimar(s,"entra")});
+  const vender=tab==="vender";$("#ticketBar").hidden=!vender;document.body.classList.toggle("vendiendo",vender);
+  moverPastilla(b);if(tab==="panel")pintarPanel();scrollTo({top:0,behavior:MOV?"smooth":"auto"})}
+$$(".pestanas button").forEach(b=>b.onclick=()=>ir(b.dataset.tab));
+$$("[data-ir]").forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+$("#inicio").onclick=e=>{e.preventDefault();ir("panel")};
+addEventListener("resize",()=>moverPastilla($('.pestanas button[aria-selected="true"]')));
+document.fonts&&document.fonts.ready.then(()=>moverPastilla($('.pestanas button[aria-selected="true"]')));
+moverPastilla($('.pestanas button[aria-selected="true"]'));
+addEventListener("scroll",()=>$("#cab").classList.toggle("pegado",scrollY>20),{passive:true});
+
+// Rastro de granos de café detrás del mouse (solo en computadora)
+if(MOV&&matchMedia("(hover:hover)").matches){let ult=0;addEventListener("mousemove",e=>{const t=performance.now();if(t-ult<90)return;ult=t;const g=document.createElement("span");g.className="granito";g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";g.style.rotate=Math.random()*360+"deg";document.body.append(g);setTimeout(()=>g.remove(),900)})}
+
+function pintarTodo(){pintarPanel();pintarVentas()}
+pintarPedido();pintarTodo();
+setTimeout(()=>$("#telon").classList.add("fuera"),MOV?800:0);
 </script>
 </body>
 </html>

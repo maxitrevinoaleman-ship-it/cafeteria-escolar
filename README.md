@@ -20,11 +20,10 @@ App de caja para registrar el dinero que entra en la cafetería del proyecto esc
 
 ## Cómo se usa
 
-1. **Vender:** toca los productos para armar el pedido, luego **Cobrar**. Puedes poner con cuánto paga el cliente y la app calcula el cambio.
-2. **Resumen:** cuánto dinero entró por día, cuántas ventas y qué producto se vendió más.
-3. **Ventas:** lista de todas las ventas. Si te equivocaste, bórrala con ✕.
-4. **Descargar Excel (CSV):** baja todas las ventas para el reporte del proyecto.
+1. **+ Venta:** toca cada producto las veces que lo compraron y presiona **Agregar venta**. Si quieres, escribe con cuánto pagó y la app te dice el cambio.
+2. **Resumen:** el dinero de hoy, el total de todo el proyecto, el producto más vendido, el ranking de lo que más se vende (de hoy o de todo el proyecto), de qué producto sale el dinero y a qué hora se vende más.
+3. **Historial:** todas las ventas agrupadas por día. Si te equivocaste, bórrala con ✕.
 
-> Las ventas se guardan en el navegador del celular o la computadora donde se usa la app. Usen siempre el mismo dispositivo para cobrar, y descarguen el CSV al final del día como respaldo.
+> Las ventas se guardan en el navegador del celular o la computadora donde se usa la app. Usen siempre el mismo dispositivo para cobrar.
 
 Para cambiar precios o productos, edita la lista `PRODUCTOS` en `index.html`.
