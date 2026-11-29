@@ -6,7 +6,13 @@
 <meta name="theme-color" content="#3B1F0B">
 <meta name="color-scheme" content="light">
 <title>El Rincón del Café · Ventas</title>
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="iconos/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rincón del Café">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -34,7 +40,7 @@ h1,h2,h3{font-family:'Fraunces',serif;font-variation-settings:"SOFT" 100;line-he
 /* Pantalla de carga */
 .telon{position:fixed;inset:0;z-index:80;display:grid;place-items:center;align-content:center;gap:16px;background:var(--crema);transition:opacity .5s,visibility .5s}
 .telon.fuera{opacity:0;visibility:hidden;pointer-events:none}
-.telon svg{width:84px;height:84px;animation:caer .8s var(--rebote) both}
+.telon .logo-g{width:170px;height:170px;border-radius:50%;object-fit:cover;box-shadow:0 20px 40px -20px rgba(59,31,11,.5);animation:caer .9s var(--rebote) both}
 .telon .mano{font-size:1.6rem}
 .telon .carga{width:140px;height:6px;border-radius:3px;background:var(--durazno);overflow:hidden}
 .telon .carga i{display:block;height:100%;background:var(--caramelo);animation:llenar .9s var(--suave) both}
@@ -50,8 +56,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.9);-webkit-
 header.pegado{box-shadow:0 10px 30px -20px rgba(59,31,11,.5)}
 .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cafe);min-width:0}
-.marca svg{width:46px;height:46px;flex:none;transition:transform .6s var(--rebote)}
-.marca:hover svg{transform:rotate(-15deg) scale(1.08)}
+.marca .logo-c{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--leche);box-shadow:0 4px 0 rgba(59,31,11,.12);transition:transform .6s var(--rebote)}
+.marca:hover .logo-c{transform:rotate(-12deg) scale(1.08)}
 .marca b{display:block;font-family:'Fraunces';font-weight:800;font-size:1.25rem}
 .marca small{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
 .pestanas{margin-left:auto;display:flex;gap:4px;background:var(--leche);padding:5px;border-radius:999px;position:relative;box-shadow:0 4px 0 rgba(59,31,11,.08)}
@@ -108,6 +114,19 @@ section.vista.entra{animation:aparece .5s var(--suave)}
 .cifra .mk{width:12px;height:12px;border-radius:4px;flex:none}
 
 /* Notitas que cambian solas */
+/* Logo en el resumen y tarjeta para instalar la app */
+.hero .logo-h{width:110px;height:110px;border-radius:50%;object-fit:cover;margin-bottom:14px;box-shadow:0 14px 30px -16px rgba(59,31,11,.6);border:4px solid var(--leche);animation:flotaL 5s ease-in-out infinite}
+@keyframes flotaL{50%{transform:translateY(-8px) rotate(-4deg)}}
+.instalar{display:flex;align-items:center;gap:16px;margin-top:22px;background:var(--cafe);color:var(--crema);border-radius:24px;padding:14px 16px;box-shadow:0 8px 0 var(--caramelo)}
+.instalar[hidden]{display:none}
+.instalar img{width:58px;height:58px;border-radius:16px;flex:none;object-fit:cover;animation:flotaL 4s ease-in-out infinite}
+.instalar .t{flex:1;min-width:0}
+.instalar b{display:block;font-family:'Fraunces';font-size:1.15rem}
+.instalar small{opacity:.85;font-weight:600}
+.instalar .btn{background:var(--naranja);color:var(--cafe);box-shadow:0 4px 0 var(--leche);padding:12px 18px}
+.pasos-ios{margin-top:10px;font-weight:700;font-size:.9rem;line-height:1.5;display:none}
+.instalar.ios .pasos-ios{display:block}
+@media (max-width:600px){.instalar{flex-wrap:wrap}.instalar .btn{width:100%}}
 .notas-dia{display:flex;align-items:center;gap:16px;margin-top:22px;background:#FFE7B8;border-radius:20px;padding:14px 18px;box-shadow:0 8px 18px rgba(59,31,11,.12);transform:rotate(-.6deg)}
 .notas-dia .mano{font-size:1.3rem;flex:none}
 .notas-dia .txt{flex:1;min-width:0;font-weight:700;position:relative;min-height:1.5em}
@@ -307,13 +326,13 @@ footer a{color:var(--caramelo)}
   </symbol>
 </svg>
 
-<div class="telon" id="telon" aria-hidden="true"><svg><use href="#logo"/></svg><span class="mano">abriendo la caja…</span><div class="carga"><i></i></div></div>
+<div class="telon" id="telon" aria-hidden="true"><img class="logo-g" src="iconos/icono-512.png" alt=""><span class="mano">abriendo la caja…</span><div class="carga"><i></i></div></div>
 
 <div class="anuncio" aria-hidden="true"><div id="anuncio"></div></div>
 
 <header id="cab">
   <div class="contenedor nav">
-    <a class="marca" href="#" id="inicio"><svg role="img" aria-label="Logo de El Rincón del Café"><use href="#logo"/></svg><div><b>El Rincón del Café</b><small id="fecha">Cuenta de ventas</small></div></a>
+    <a class="marca" href="#" id="inicio"><img class="logo-c" src="iconos/icono-192.png" alt="Logo de El Rincón del Café"><div><b>El Rincón del Café</b><small id="fecha">Cuenta de ventas</small></div></a>
     <nav class="pestanas" role="tablist" aria-label="Secciones">
       <span class="pastilla" aria-hidden="true"></span>
       <button role="tab" data-tab="panel" aria-selected="true">Resumen</button>
@@ -329,7 +348,7 @@ footer a{color:var(--caramelo)}
     <div class="contenedor">
       <div class="hero">
         <div>
-          <span class="mano">psst, ¿cómo vamos?</span>
+          <img class="logo-h" src="iconos/icono-192.png" alt="El Rincón del Café"><br><span class="mano">psst, ¿cómo vamos?</span>
           <h1>Lo que llevamos <span class="resalta">vendido</span> hoy.</h1>
           <p>Cada venta que agregas se suma aquí sola. Abajo ves qué productos se venden más.</p>
           <div class="acciones"><button class="btn naranja" data-ir="vender"><span class="ico">＋</span> Agregar venta</button><button class="btn claro" data-ir="ventas">Ver historial</button></div>
@@ -342,6 +361,12 @@ footer a{color:var(--caramelo)}
         </div>
       </div>
 
+      <div class="instalar" id="instalar" hidden>
+        <img src="iconos/icono-192.png" alt="">
+        <div class="t"><b>Instala la app en tu celular</b><small>Se abre como app, con su ícono, y funciona aunque no haya internet.</small>
+          <div class="pasos-ios">En iPhone: toca <b>Compartir</b> (el cuadro con flecha hacia arriba) y luego <b>“Agregar a inicio”</b>.</div></div>
+        <button class="btn" id="btnInstalar">Instalar</button>
+      </div>
       <div class="cifras">
         <div class="cifra rev"><small>Total de todo el proyecto</small><b class="num" id="gTotal">$0</b></div>
         <div class="cifra rev" style="--d:.06s"><small>Ventas de hoy</small><b class="num" id="rVentas">0</b></div>
@@ -572,6 +597,21 @@ if(MOV&&matchMedia("(hover:hover)").matches){let ult=0;addEventListener("mousemo
 
 function pintarTodo(){pintarPanel();pintarVentas()}
 pintarPedido();pintarTodo();
+if(location.hash==="#vender")ir("vender");
+
+// ===== App instalable y sin internet =====
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+const yaInstalada=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+let avisoInstalar=null;
+if(!yaInstalada){
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();avisoInstalar=e;$("#instalar").hidden=false});
+  if(esIOS){$("#instalar").hidden=false;$("#instalar").classList.add("ios");$("#btnInstalar").textContent="¿Cómo?"}
+}
+$("#btnInstalar").onclick=async()=>{
+  if(avisoInstalar){avisoInstalar.prompt();const r=await avisoInstalar.userChoice;avisoInstalar=null;if(r.outcome==="accepted")$("#instalar").hidden=true;return}
+  $("#instalar").classList.add("ios");reanimar($("#instalar"),"entra")};
+addEventListener("appinstalled",()=>{$("#instalar").hidden=true;const a=$("#aviso");a.querySelector("span").textContent="¡App instalada!";a.classList.add("on");setTimeout(()=>a.classList.remove("on"),2000)});
 setTimeout(()=>$("#telon").classList.add("fuera"),MOV?800:0);
 </script>
 </body>
